@@ -1,0 +1,257 @@
+{
+ "hdpi-clip.b64": {
+  "sha256": "5672c3e8063e3c8628063a3fcbbf93b3cfa537394256817821b0b1e94e2a48f0",
+  "bytes": 182,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_background_clip.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_background_clip_round.png"
+  ]
+ },
+ "hdpi-foreground.b64": {
+  "sha256": "f389e126e70c3dd13e866c26c311a2cabed2f0c3c08912ad79c7122b722a5800",
+  "bytes": 13770,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_background_sa.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_foreground_sa.png"
+  ]
+ },
+ "hdpi-launcher-round.b64": {
+  "sha256": "8f790318cfaf6ba4a02148b147fca086b8e8454dd746c2d1e86b1ab4fe35df91",
+  "bytes": 7373,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_4_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_launcher_round.png"
+  ]
+ },
+ "hdpi-launcher.b64": {
+  "sha256": "cd063ea66e3bb3b685c3a2af28f8c45b2a1f9d8889e8b7fb64db4b1b7c199b47",
+  "bytes": 5623,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-hdpi/ic_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_4_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_launcher.png"
+  ]
+ },
+ "mdpi-clip.b64": {
+  "sha256": "92f5adee908719dae519d2f8065c432f7c8c5e2ac4088fa0fb67b6a301619a2c",
+  "bytes": 125,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_background_clip.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_background_clip_round.png"
+  ]
+ },
+ "mdpi-foreground.b64": {
+  "sha256": "cea1c5781f9227108cd7fc62f27ea4bedfcf8454977fb06c5f57b5b806b87336",
+  "bytes": 6936,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_background_sa.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_foreground_sa.png"
+  ]
+ },
+ "mdpi-launcher-round.b64": {
+  "sha256": "1f999dd98c083e4d7c59e6b26e4b21557b51bcb0c9bc3a37a7fc7ae72252d1c6",
+  "bytes": 3843,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_4_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_launcher_round.png"
+  ]
+ },
+ "mdpi-launcher.b64": {
+  "sha256": "baa5ccda44f2cc82a9b12476af678fd55d16464f218eedab8bba791a83c7cf94",
+  "bytes": 2854,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-mdpi/ic_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_4_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_launcher.png"
+  ]
+ },
+ "xhdpi-clip.b64": {
+  "sha256": "af661221530878d083723daa51d23400a202a3b79f79ac754d5cac3655385885",
+  "bytes": 261,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_background_clip.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_background_clip_round.png"
+  ]
+ },
+ "xhdpi-foreground.b64": {
+  "sha256": "b8f42fa784618eabc01606f6aaa197fc2fce81b735f32f778b4e60c9b9787dfd",
+  "bytes": 22654,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_background_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_foreground_sa.png"
+  ]
+ },
+ "xhdpi-launcher-round.b64": {
+  "sha256": "72f0a96dbed4d2e2eb5260151aa2975edc6c7b82cfda313587a6eaaefe2ffbd3",
+  "bytes": 11723,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_4_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_launcher_round.png"
+  ]
+ },
+ "xhdpi-launcher.b64": {
+  "sha256": "7463b57a5d664747582c6ff5f3fc2b5386359414f0580e732eb0707d83bbc8cb",
+  "bytes": 9100,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xhdpi/ic_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_4_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_launcher.png"
+  ]
+ },
+ "xxhdpi-clip.b64": {
+  "sha256": "b5caab72ad3f4f6b0a24147399345295434549707746895d66d62876d7c81de7",
+  "bytes": 487,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_background_clip.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_background_clip_round.png"
+  ]
+ },
+ "xxhdpi-foreground.b64": {
+  "sha256": "a4da8d8d263ed4910b61e53816dd467b0a21a90518a435b7f92da09f5c424dfe",
+  "bytes": 45271,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_background_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_foreground_sa.png"
+  ]
+ },
+ "xxhdpi-launcher-round.b64": {
+  "sha256": "3608710789373517bc6c2c2047c7ada327b667ca9a4962706ed89010662e9f0a",
+  "bytes": 23175,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_4_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_launcher_round.png"
+  ]
+ },
+ "xxhdpi-launcher.b64": {
+  "sha256": "4fb4c351aab5ee5393e7d514d8604fad64f96899da0ab4b46345a012035aab0c",
+  "bytes": 18352,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_4_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_launcher.png"
+  ]
+ },
+ "xxxhdpi-clip.b64": {
+  "sha256": "0808d4df2d3e594a25c5ab259ac758d905a182d4e49d946f080ec9d8bca2fb8f",
+  "bytes": 803,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_background_clip.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_background_clip_round.png"
+  ]
+ },
+ "xxxhdpi-foreground.b64": {
+  "sha256": "6947bac0405febecf1a7e3acd77c24c4a13e7fa66bc74fad6487e25fa3247508",
+  "bytes": 68960,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_background_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_foreground_sa.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_foreground.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_foreground_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_foreground_sa.png"
+  ]
+ },
+ "xxxhdpi-launcher-round.b64": {
+  "sha256": "d70d5035bfae626ac66663de6ca59cc31bc0a8a3741c4774f5c13535c679e99b",
+  "bytes": 37792,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_4_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_launcher_round.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_launcher_round.png"
+  ]
+ },
+ "xxxhdpi-launcher.b64": {
+  "sha256": "adf80b726ac89b031edf41a644ed4276b9d877d2b2b5fddde635f348b3c38779",
+  "bytes": 30872,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_4_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_launcher.png",
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_launcher.png"
+  ]
+ }
+}

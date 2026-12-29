@@ -288,3 +288,21 @@ task checkVisibility {
 }
 
 preBuild.dependsOn checkVisibility
+
+// Pirogram rebrand: launcher-icon PNGs are committed as base64 text under
+// pirogram/icons/ (the push channel used for the rebrand is text-only) and
+// decoded into src/main/res/mipmap-* before resource processing. Hooked on
+// this project's preBuild (same pattern as checkVisibility above) so it
+// always runs before this library's resources are compiled/merged, even
+// with org.gradle.parallel=true. No declared outputs: it always runs
+// (decodes ~310 KB, well under a second) so a checkout that restored the
+// upstream Telegram icons is corrected on the next build.
+def generatePirogramIcons = tasks.register('generatePirogramIcons', Exec) {
+    def script = rootProject.layout.projectDirectory.file('pirogram/generate_icons.py')
+    def payloadDir = rootProject.layout.projectDirectory.dir('pirogram/icons')
+    def repoRoot = rootProject.layout.projectDirectory
+    inputs.file(script)
+    inputs.dir(payloadDir)
+    commandLine 'python3', script.asFile.absolutePath, repoRoot.asFile.absolutePath
+}
+preBuild.dependsOn generatePirogramIcons
