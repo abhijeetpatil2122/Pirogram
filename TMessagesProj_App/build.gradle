@@ -177,4 +177,11 @@ telegramApp {
     apkName = "app.apk"
 }
 
-apply plugin: 'com.google.gms.google-services'
+// Pirogram: only apply Google Services when google-services.json is ours
+// (contains the Pirogram package). Upstream's file only lists Telegram
+// packages and fails the build for app.pirogram.messenger(.beta).
+// Push notifications stay off until Pirogram's own Firebase config is added.
+def pirogramGoogleServices = file('google-services.json')
+if (pirogramGoogleServices.exists() && pirogramGoogleServices.text.contains('app.pirogram.messenger')) {
+    apply plugin: 'com.google.gms.google-services'
+}
