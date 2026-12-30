@@ -102,6 +102,7 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.FlickerLoadingView;
 import org.telegram.ui.Components.HideViewAfterAnimation;
 import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.PirogramCacheSweepView;
 import org.telegram.ui.Components.ListView.AdapterWithDiffUtils;
 import org.telegram.ui.Components.LoadingDrawable;
 import org.telegram.ui.Components.SiblingRecyclerPagerLayout;
@@ -2065,7 +2066,13 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
             bottomSheet.fixNavigationBar();
             bottomSheet.setCanDismissWithSwipe(false);
             bottomSheet.setCancelable(false);
-            ClearingCacheView cacheView = new ClearingCacheView(getContext());
+            // Pirogram: cache cleanup mini-game (concept credit:
+            // rybalko61/telegram-cache-sweep). Presentation only; the
+            // real cleanupFolders() below is unchanged and feeds real
+            // progress into the game view. Skip dismisses the sheet
+            // early while clearing continues in the background.
+            PirogramCacheSweepView cacheView = new PirogramCacheSweepView(getContext());
+            cacheView.setOnSkipListener(bottomSheet::dismiss);
             bottomSheet.setCustomView(cacheView);
 
             final boolean[] done = new boolean[] { false };
@@ -2080,10 +2087,11 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
 
             final long[] start = new long[] { -1 };
             AndroidUtilities.runOnUIThread(() -> {
-                if (!done[0]) {
-                    start[0] = System.currentTimeMillis();
-                    showDialog(bottomSheet);
-                }
+                // Pirogram: always show the sweep game, even if clearing
+                // finishes almost instantly, so the Storage Cleared
+                // state is visible. Skip/Done dismisses it sooner.
+                start[0] = System.currentTimeMillis();
+                showDialog(bottomSheet);
             }, 150);
 
             cleanupFolders(
@@ -2097,7 +2105,9 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
                         done[0] = true;
                         cacheView.setProgress(1F);
                         if (start[0] > 0) {
-                            AndroidUtilities.runOnUIThread(bottomSheet::dismiss, Math.max(0, 1000 - (System.currentTimeMillis() - start[0])));
+                            // Pirogram: keep the game/cleared state up a
+                            // little longer so it can actually be played.
+                            AndroidUtilities.runOnUIThread(bottomSheet::dismiss, Math.max(900, 2600 - (System.currentTimeMillis() - start[0])));
                         } else {
                             bottomSheet.dismiss();
                         }
