@@ -4407,6 +4407,7 @@ public class AlertsCreator {
                 originalDelegate.didSelectDate(notify, scheduleDate, scheduleRepeatPeriod);
             };
         }
+        final ScheduleDatePickerDelegate finalDatePickerDelegate = datePickerDelegate;
         final int[] repeat = new int[] { currentRepeatPeriod };
 
         long selfUserId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
@@ -4530,7 +4531,7 @@ public class AlertsCreator {
             });
             finalOptionsButton.setDelegate(id -> {
                 if (id == 1) {
-                    datePickerDelegate.didSelectDate(notify[0], 0x7ffffffe, 0);
+                    finalDatePickerDelegate.didSelectDate(notify[0], 0x7ffffffe, 0);
                     builder.getDismissRunnable().run();
                 }
             });
@@ -4744,7 +4745,7 @@ public class AlertsCreator {
                 calendar.set(Calendar.SECOND, 0);
                 calendar.set(Calendar.MILLISECOND, 0);
             }
-            datePickerDelegate.didSelectDate(notify[0], (int) (calendar.getTimeInMillis() / 1000), repeat[0]);
+            finalDatePickerDelegate.didSelectDate(notify[0], (int) (calendar.getTimeInMillis() / 1000), repeat[0]);
             builder.getDismissRunnable().run();
         });
 
