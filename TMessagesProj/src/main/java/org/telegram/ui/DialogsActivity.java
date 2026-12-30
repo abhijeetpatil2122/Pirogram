@@ -565,6 +565,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private boolean waitingForScrollFinished;
     private boolean allowSwipeDuringCurrentTouch;
     private boolean updatePullAfterScroll;
+    // Pirogram multi-action swipe (concept from @designers / https://t.me/riveaux):
+    // the row whose pin / mute / read / archive panel is currently revealed.
+    private DialogCell multiSwipeOpenCell;
+    private long multiSwipeOpenDialogId;
+    private int multiSwipePressedIndex = -1;
+    private boolean multiSwipeTouchConsumed;
+    private boolean multiSwipeTouchScrolling;
+    private float multiSwipeDownX;
+    private float multiSwipeDownY;
+    private long multiSwipeDownTime;
+    private ValueAnimator multiSwipeCloseAnimator;
 
     private BackDrawable backDrawable;
 
@@ -2165,6 +2176,72 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         @Override
         public boolean onTouchEvent(MotionEvent e) {
+            // Pirogram multi-action swipe: while a panel is revealed, taps are
+            // routed to its buttons (or close it) instead of opening the chat.
+            if (multiSwipeTouchConsumed && multiSwipeTouchScrolling) {
+                if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL) {
+                    multiSwipeTouchConsumed = false;
+                    multiSwipeTouchScrolling = false;
+                }
+                // fall through: the list scrolls normally
+            } else if (multiSwipeTouchConsumed) {
+                int multiAction = e.getAction();
+                if (multiAction == MotionEvent.ACTION_MOVE) {
+                    float dx = e.getX() - multiSwipeDownX;
+                    float dy = e.getY() - multiSwipeDownY;
+                    if (Math.abs(dy) > dp(10) && Math.abs(dy) > Math.abs(dx)) {
+                        // Vertical drag: close the panel and hand the gesture
+                        // to the list as a scroll, starting from a synthetic
+                        // DOWN at the original point.
+                        multiSwipeTouchScrolling = true;
+                        closeMultiSwipePanel(true);
+                        MotionEvent down = MotionEvent.obtain(multiSwipeDownTime, multiSwipeDownTime,
+                                MotionEvent.ACTION_DOWN, multiSwipeDownX, multiSwipeDownY, 0);
+                        super.onTouchEvent(down);
+                        down.recycle();
+                        return super.onTouchEvent(e);
+                    }
+                    if (Math.abs(dx) > dp(10)) {
+                        if (multiSwipeOpenCell != null) {
+                            multiSwipeOpenCell.setMultiSwipePressedIndex(-1);
+                        }
+                        multiSwipePressedIndex = -1;
+                        closeMultiSwipePanel(true);
+                    }
+                    return true;
+                }
+                if (multiAction == MotionEvent.ACTION_UP) {
+                    int index = isTouchOnMultiSwipePanel(this, e) ? multiSwipeActionIndexAt(this, e.getX()) : -1;
+                    int pressed = multiSwipePressedIndex;
+                    multiSwipeTouchConsumed = false;
+                    multiSwipePressedIndex = -1;
+                    if (index >= 0 && index == pressed) {
+                        executeMultiSwipeAction(index);
+                    } else {
+                        closeMultiSwipePanel(true);
+                    }
+                    return true;
+                }
+                if (multiAction == MotionEvent.ACTION_CANCEL) {
+                    multiSwipeTouchConsumed = false;
+                    multiSwipePressedIndex = -1;
+                    closeMultiSwipePanel(true);
+                    return true;
+                }
+                return true;
+            } else if (e.getAction() == MotionEvent.ACTION_DOWN && multiSwipeOpenCell != null
+                    && multiSwipeOpenCell.getParent() == this) {
+                // Touch started where no child intercepts (e.g. empty area
+                // below the chats): still treat it as a panel tap-to-close.
+                multiSwipeTouchConsumed = true;
+                multiSwipeTouchScrolling = false;
+                multiSwipeDownX = e.getX();
+                multiSwipeDownY = e.getY();
+                multiSwipeDownTime = e.getDownTime();
+                multiSwipePressedIndex = isTouchOnMultiSwipePanel(this, e) ? multiSwipeActionIndexAt(this, e.getX()) : -1;
+                multiSwipeOpenCell.setMultiSwipePressedIndex(multiSwipePressedIndex);
+                return true;
+            }
             if (fastScrollAnimationRunning || waitingForScrollFinished || rightFragmentTransitionInProgress) {
                 return false;
             }
@@ -2187,7 +2264,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                     TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialogId);
                                     if (dialog != null) {
                                         TLRPC.Chat chat = getMessagesController().getChat(-dialogId);
-                                        if (ChatObject.isCommunity(chat)) {
+                                        if (isMultiSwipeDialog(dialogId)) {
+                                            // Past the open threshold: rest with the
+                                            // action panel revealed (see
+                                            // SwipeController.getSwipeCancelTargetX)
+                                            // instead of firing one action.
+                                            openMultiSwipePanel(dialogCell);
+                                        } else if (ChatObject.isCommunity(chat)) {
                                             ArrayList<Long> selectedDialogs = new ArrayList<>();
                                             selectedDialogs.add(dialogId);
                                             performSelectedDialogsAction(selectedDialogs, community_ungroup, true, false);
@@ -2291,6 +2374,23 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         @Override
         public boolean onInterceptTouchEvent(MotionEvent e) {
+            if (e.getAction() == MotionEvent.ACTION_DOWN && multiSwipeOpenCell != null) {
+                if (multiSwipeOpenCell.getParent() != this || multiSwipeOpenCell.getDialogId() != multiSwipeOpenDialogId) {
+                    closeMultiSwipePanel(false);
+                } else {
+                    // Consume the whole gesture in onTouchEvent: button tap,
+                    // tap elsewhere to close, or drag to scroll/close.
+                    multiSwipeTouchConsumed = true;
+                    multiSwipeTouchScrolling = false;
+                    multiSwipeDownX = e.getX();
+                    multiSwipeDownY = e.getY();
+                    multiSwipeDownTime = e.getDownTime();
+                    multiSwipePressedIndex = isTouchOnMultiSwipePanel(this, e) ? multiSwipeActionIndexAt(this, e.getX()) : -1;
+                    multiSwipeOpenCell.setMultiSwipePressedIndex(multiSwipePressedIndex);
+                    allowSwipeDuringCurrentTouch = false;
+                    return true;
+                }
+            }
             if (fastScrollAnimationRunning || waitingForScrollFinished || parentPage.dialogsItemAnimator.isRunning()) {
                 return false;
             }
@@ -2385,6 +2485,131 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return getMessagesController().getStoriesController();
     }
 
+    private boolean isMultiSwipeMode() {
+        return SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_MULTI;
+    }
+
+    private boolean isMultiSwipeDialog(long dialogId) {
+        // Community, promo and the archive folder row keep their stock swipe
+        // behaviour; the panel is only for normal chats.
+        return isMultiSwipeMode() && !DialogObject.isFolderDialogId(dialogId)
+                && !getMessagesController().isPromoDialog(dialogId, false)
+                && !ChatObject.isCommunity(currentAccount, dialogId);
+    }
+
+    private void openMultiSwipePanel(DialogCell cell) {
+        if (cell == null) {
+            return;
+        }
+        if (multiSwipeCloseAnimator != null) {
+            multiSwipeCloseAnimator.cancel();
+            multiSwipeCloseAnimator = null;
+        }
+        if (multiSwipeOpenCell != null && multiSwipeOpenCell != cell) {
+            multiSwipeOpenCell.setMultiSwipePressedIndex(-1);
+            multiSwipeOpenCell.setTranslationX(0);
+        }
+        multiSwipeOpenCell = cell;
+        multiSwipeOpenDialogId = cell.getDialogId();
+        cell.swipeCanceled = false;
+        cell.setMultiSwipePressedIndex(-1);
+    }
+
+    private void closeMultiSwipePanel(boolean animate) {
+        DialogCell cell = multiSwipeOpenCell;
+        if (cell == null) {
+            return;
+        }
+        multiSwipeOpenCell = null;
+        multiSwipeOpenDialogId = 0;
+        multiSwipePressedIndex = -1;
+        cell.setMultiSwipePressedIndex(-1);
+        if (multiSwipeCloseAnimator != null) {
+            multiSwipeCloseAnimator.cancel();
+            multiSwipeCloseAnimator = null;
+        }
+        if (!animate || cell.getTranslationX() == 0) {
+            cell.setTranslationX(0);
+            return;
+        }
+        final long dialogId = cell.getDialogId();
+        ValueAnimator animator = ValueAnimator.ofFloat(cell.getTranslationX(), 0f);
+        animator.setDuration(180);
+        animator.setInterpolator(CubicBezierInterpolator.EASE_OUT);
+        animator.addUpdateListener(animation -> {
+            if (cell.getDialogId() == dialogId) {
+                cell.setTranslationX((float) animation.getAnimatedValue());
+            }
+        });
+        multiSwipeCloseAnimator = animator;
+        animator.start();
+    }
+
+    private int multiSwipeActionIndexAt(DialogsRecyclerView list, float x) {
+        int segment = dp(SwipeGestureSettingsView.MULTI_SWIPE_SEGMENT_DP);
+        int panelLeft = list.getMeasuredWidth() - segment * SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT;
+        if (x < panelLeft) {
+            return -1;
+        }
+        return Math.min((int) ((x - panelLeft) / segment), SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT - 1);
+    }
+
+    private boolean isTouchOnMultiSwipePanel(DialogsRecyclerView list, MotionEvent e) {
+        return multiSwipeOpenCell != null && multiSwipeOpenCell.getParent() == list
+                && e.getY() >= multiSwipeOpenCell.getTop() && e.getY() < multiSwipeOpenCell.getBottom()
+                && multiSwipeActionIndexAt(list, e.getX()) >= 0;
+    }
+
+    private void executeMultiSwipeAction(int index) {
+        DialogCell cell = multiSwipeOpenCell;
+        long dialogId = multiSwipeOpenDialogId;
+        if (cell == null || dialogId == 0 || cell.getDialogId() != dialogId) {
+            closeMultiSwipePanel(false);
+            return;
+        }
+        TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialogId);
+        if (dialog == null) {
+            closeMultiSwipePanel(false);
+            return;
+        }
+        ArrayList<Long> selectedDialogs = new ArrayList<>();
+        selectedDialogs.add(dialogId);
+        // Every button reuses the exact stock single-swipe action logic.
+        switch (index) {
+            case 0: // pin / unpin
+                closeMultiSwipePanel(false);
+                canPinCount = isDialogPinned(dialog) ? 0 : 1;
+                performSelectedDialogsAction(selectedDialogs, pin, true, false);
+                break;
+            case 1: // mute / unmute
+                closeMultiSwipePanel(true);
+                if (!getMessagesController().isDialogMuted(dialogId, 0)) {
+                    NotificationsController.getInstance(UserConfig.selectedAccount).setDialogNotificationsSettings(dialogId, 0, NotificationsController.SETTING_MUTE_FOREVER);
+                    if (BulletinFactory.canShowBulletin(DialogsActivity.this)) {
+                        BulletinFactory.createMuteBulletin(DialogsActivity.this, NotificationsController.SETTING_MUTE_FOREVER).show();
+                    }
+                } else {
+                    canMuteCount = 0;
+                    canUnmuteCount = 1;
+                    performSelectedDialogsAction(selectedDialogs, mute, true, false);
+                }
+                break;
+            case 2: // mark read / unread
+                closeMultiSwipePanel(true);
+                canReadCount = dialog.unread_count > 0 || dialog.unread_mark ? 1 : 0;
+                performSelectedDialogsAction(selectedDialogs, read, true, false);
+                break;
+            default: // archive / unarchive
+                closeMultiSwipePanel(false);
+                if (dialogId == getUserConfig().clientUserId || dialogId == 777000) {
+                    break;
+                }
+                canUnarchiveCount = folderId != 0 ? 1 : 0;
+                performSelectedDialogsAction(selectedDialogs, archive, true, false);
+                break;
+        }
+    }
+
     private class SwipeController extends ItemTouchHelper.Callback {
 
         private RectF buttonInstance;
@@ -2430,7 +2655,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     if ((filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE && SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS) || !allowSwipeDuringCurrentTouch || ((dialogId == getUserConfig().clientUserId || dialogId == 777000 || currentDialogsType == 7 || currentDialogsType == 8) && SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE) || getMessagesController().isPromoDialog(dialogId, false) && getMessagesController().promoDialogType != MessagesController.PROMO_TYPE_PSA) {
                         return 0;
                     }
-                    boolean canSwipeBack = folderId == 0 && (ChatObject.isCommunity(currentAccount, dialogId) || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_MUTE || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_READ || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_PIN || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_DELETE) && !rightSlidingDialogContainer.hasFragment();
+                    boolean canSwipeBack = (isMultiSwipeDialog(dialogId) || folderId == 0 && (ChatObject.isCommunity(currentAccount, dialogId) || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_MUTE || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_READ || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_PIN || SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_DELETE)) && !rightSlidingDialogContainer.hasFragment();
                     if (SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_READ) {
                         TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialogId);
                         if (dialog != null && pageDropsDialogOnceRead(parentPage, dialog) && getMessagesController().isDialogUnreadForList(dialog)) {
@@ -2658,7 +2883,35 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         @Override
         public float getSwipeThreshold(RecyclerView.ViewHolder viewHolder) {
+            if (isMultiSwipeMode()) {
+                int width = viewHolder != null && viewHolder.itemView != null ? viewHolder.itemView.getMeasuredWidth() : 0;
+                if (width <= 0) {
+                    width = AndroidUtilities.displaySize.x;
+                }
+                if (width > 0) {
+                    return Math.min(0.45f, dp(SwipeGestureSettingsView.MULTI_SWIPE_OPEN_THRESHOLD_DP) / (float) width);
+                }
+            }
             return 0.45f;
+        }
+
+        @Override
+        public float getSwipeCancelTargetX(@NonNull RecyclerView.ViewHolder viewHolder) {
+            if (viewHolder.itemView instanceof DialogCell && viewHolder.itemView == multiSwipeOpenCell
+                    && ((DialogCell) viewHolder.itemView).getDialogId() == multiSwipeOpenDialogId) {
+                return -dp(SwipeGestureSettingsView.MULTI_SWIPE_PANEL_DP);
+            }
+            return 0;
+        }
+
+        @Override
+        public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
+            if (viewHolder.itemView == multiSwipeOpenCell) {
+                // Keep the panel revealed; stock clearView would snap to 0.
+                ((DialogCell) viewHolder.itemView).setTranslationX(-dp(SwipeGestureSettingsView.MULTI_SWIPE_PANEL_DP));
+                return;
+            }
+            super.clearView(recyclerView, viewHolder);
         }
 
         @Override
@@ -4408,6 +4661,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 @Override
                 public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                     if (newState == RecyclerView.SCROLL_STATE_DRAGGING) {
+                        if (multiSwipeOpenCell != null && multiSwipeOpenCell.getParent() == recyclerView) {
+                            closeMultiSwipePanel(true);
+                        }
                         wasManualScroll = true;
                         scrollingManually = true;
                         viewPages[0].scroller.cancel();
@@ -7241,6 +7497,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onPause() {
         super.onPause();
+        closeMultiSwipePanel(false);
         endListViews();
         if (storiesBulletin != null) {
             storiesBulletin.hide();

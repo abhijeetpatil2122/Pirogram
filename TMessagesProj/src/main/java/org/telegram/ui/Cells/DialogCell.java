@@ -723,6 +723,111 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private StaticLayout swipeMessageTextLayout;
     private int swipeMessageTextId;
     private int swipeMessageWidth;
+    // Pirogram multi-action swipe panel (concept from @designers /
+    // https://t.me/riveaux). Label layouts are cached per segment so the
+    // panel draw allocates nothing per frame after the first reveal.
+    private final StaticLayout[] multiSwipeLabelLayouts = new StaticLayout[SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT];
+    private final int[] multiSwipeLabelIds = new int[SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT];
+    private int multiSwipePressedIndex = -1;
+
+    public void setMultiSwipePressedIndex(int index) {
+        if (multiSwipePressedIndex != index) {
+            multiSwipePressedIndex = index;
+            invalidate();
+        }
+    }
+
+    public boolean isMultiSwipeCell() {
+        return !overrideSwipeAction && !isTopic && !promoDialog && currentDialogFolderId == 0
+                && !ChatObject.isCommunity(chat)
+                && SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_MULTI;
+    }
+
+    private void drawMultiSwipePanel(Canvas canvas) {
+        final int width = getMeasuredWidth();
+        final int height = getMeasuredHeight();
+        final int segment = dp(SwipeGestureSettingsView.MULTI_SWIPE_SEGMENT_DP);
+        final int panelLeft = width - segment * SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT;
+        final float revealedLeft = width + translationX;
+        canvas.save();
+        canvas.clipRect(revealedLeft, 0, width, height);
+        Theme.dialogs_pinnedPaint.setColor(Theme.getColor(Theme.key_chats_archiveBackground, resourcesProvider));
+        canvas.drawRect(panelLeft, 0, width, height, Theme.dialogs_pinnedPaint);
+        if (multiSwipePressedIndex >= 0 && multiSwipePressedIndex < SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT) {
+            Theme.dialogs_pinnedPaint.setColor(Theme.getColor(Theme.key_chats_archivePinBackground, resourcesProvider));
+            final int left = panelLeft + multiSwipePressedIndex * segment;
+            canvas.drawRect(left, 0, left + segment, height, Theme.dialogs_pinnedPaint);
+        }
+        // Segment dividers.
+        Theme.dialogs_pinnedPaint.setColor(Theme.getColor(Theme.key_chats_archiveIcon, resourcesProvider));
+        Theme.dialogs_pinnedPaint.setAlpha(70);
+        for (int i = 1; i < SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT; i++) {
+            final int x = panelLeft + i * segment;
+            canvas.drawRect(x, dp(12), x + Math.max(1, dp(0.5f)), height - dp(12), Theme.dialogs_pinnedPaint);
+        }
+        Theme.dialogs_pinnedPaint.setAlpha(255);
+        if (Theme.dialogs_archiveDrawableRecolored) {
+            Theme.dialogs_archiveDrawable.setLayerColor("Arrow", Theme.getNonAnimatedColor(Theme.key_chats_archiveBackground));
+            Theme.dialogs_archiveDrawableRecolored = false;
+        }
+        final int drawableY = (height - dp(52)) / 2;
+        for (int i = 0; i < SwipeGestureSettingsView.MULTI_SWIPE_ACTION_COUNT; i++) {
+            final RLottieDrawable drawable;
+            final int stringId;
+            // Left to right: pin, mute, read, archive (archive stays at the
+            // right edge, where the stock single swipe action lives).
+            switch (i) {
+                case 0:
+                    drawable = getIsPinned() ? Theme.dialogs_swipeUnpinDrawable : Theme.dialogs_swipePinDrawable;
+                    stringId = getIsPinned() ? R.string.SwipeUnpin : R.string.SwipePin;
+                    break;
+                case 1:
+                    drawable = dialogMuted ? Theme.dialogs_swipeUnmuteDrawable : Theme.dialogs_swipeMuteDrawable;
+                    stringId = dialogMuted ? R.string.SwipeUnmute : R.string.SwipeMute;
+                    break;
+                case 2:
+                    if (unreadCount > 0 || markUnread) {
+                        drawable = Theme.dialogs_swipeReadDrawable;
+                        stringId = R.string.SwipeMarkAsRead;
+                    } else {
+                        drawable = Theme.dialogs_swipeUnreadDrawable;
+                        stringId = R.string.SwipeMarkAsUnread;
+                    }
+                    break;
+                default:
+                    drawable = folderId == 0 ? Theme.dialogs_archiveDrawable : Theme.dialogs_unarchiveDrawable;
+                    stringId = folderId == 0 ? R.string.Archive : R.string.Unarchive;
+                    break;
+            }
+            final int centerX = panelLeft + i * segment + segment / 2;
+            if (drawable != null) {
+                // Static final frame: no four simultaneous Lottie animations
+                // on a low-end device, and no shared-drawable state fights.
+                drawable.setProgress(1.0f);
+                setDrawableBounds(drawable, centerX - drawable.getIntrinsicWidth() / 2, drawableY);
+                drawable.draw(canvas);
+            }
+            if (multiSwipeLabelIds[i] != stringId || multiSwipeLabelLayouts[i] == null) {
+                multiSwipeLabelIds[i] = stringId;
+                final String label = getString(stringId);
+                final int labelWidth = Math.min(segment - dp(4),
+                        (int) Math.ceil(Theme.dialogs_countTextPaint2.measureText(label)));
+                multiSwipeLabelLayouts[i] = new StaticLayout(label, Theme.dialogs_archiveTextPaint,
+                        Math.max(dp(20), labelWidth), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                if (multiSwipeLabelLayouts[i].getLineCount() > 1) {
+                    multiSwipeLabelLayouts[i] = new StaticLayout(label, Theme.dialogs_archiveTextPaintSmall,
+                            Math.max(dp(20), labelWidth), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                }
+            }
+            final StaticLayout layout = multiSwipeLabelLayouts[i];
+            canvas.save();
+            final float yOffset = layout.getLineCount() > 1 ? -dp(4) : 0;
+            canvas.translate(centerX - layout.getWidth() / 2f, drawableY + dp(36) + yOffset);
+            layout.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
     private int readOutboxMaxId = -1;
     private final DialogUpdateHelper updateHelper = new DialogUpdateHelper();
 
@@ -801,6 +906,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
     public void setDialog(TLRPC.Dialog dialog, int type, int folder) {
         if (currentDialogId != dialog.id) {
+            // Pirogram multi-action panel must never leak onto another chat
+            // when this cell is rebound while the panel is revealed.
+            multiSwipePressedIndex = -1;
+            if (translationX != 0 && SharedConfig.getChatSwipeAction(currentAccount) == SwipeGestureSettingsView.SWIPE_GESTURE_MULTI) {
+                setTranslationX(0);
+            }
             if (statusDrawableAnimator != null) {
                 statusDrawableAnimator.removeAllListeners();
                 statusDrawableAnimator.cancel();
@@ -968,6 +1079,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        multiSwipePressedIndex = -1;
         isSliding = false;
         drawRevealBackground = false;
         currentRevealProgress = 0.0f;
@@ -3848,7 +3960,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
         if (isSliding && !swipeCanceled) {
             boolean prevValue = drawRevealBackground;
-            drawRevealBackground = Math.abs(translationX) >= getMeasuredWidth() * 0.45f;
+            drawRevealBackground = isMultiSwipeCell()
+                    ? Math.abs(translationX) >= dp(SwipeGestureSettingsView.MULTI_SWIPE_OPEN_THRESHOLD_DP)
+                    : Math.abs(translationX) >= getMeasuredWidth() * 0.45f;
             if (prevValue != drawRevealBackground && archiveHidden == SharedConfig.archiveHidden) {
                 try {
                     performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
@@ -3911,6 +4025,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         if (translationX != 0 || cornerProgress != 0.0f) {
             canvas.save();
             canvas.translate(0, -translateY);
+            if (translationX != 0 && isMultiSwipeCell()) {
+                drawMultiSwipePanel(canvas);
+                canvas.restore();
+            } else {
             String swipeMessage;
             int revealBackgroundColor;
             int swipeMessageStringId;
@@ -4079,6 +4197,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 canvas.restore();
             }
             canvas.restore();
+            }
         } else if (translationDrawable != null) {
             translationDrawable.stop();
             translationDrawable.setProgress(0.0f);

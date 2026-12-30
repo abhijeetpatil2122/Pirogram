@@ -613,6 +613,14 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration
                 int animationType;
                 if (swipeBack) {
                     targetTranslateX = targetTranslateY = 0;
+                } else if (prevActionState == ACTION_STATE_SWIPE && swipeDir == 0
+                        && mCallback.getSwipeCancelTargetX(prevSelected) != 0) {
+                    // Pirogram multi-action swipe: a cancelled swipe may rest at
+                    // a non-zero offset (the revealed action panel) instead of
+                    // snapping fully closed. Default target is 0, so every
+                    // existing swipe behaves exactly as before.
+                    targetTranslateX = mCallback.getSwipeCancelTargetX(prevSelected);
+                    targetTranslateY = 0;
                 } else {
                     switch (swipeDir) {
                         case LEFT:
@@ -1722,6 +1730,16 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration
         @SuppressWarnings("WeakerAccess")
         public float getSwipeThreshold(@NonNull ViewHolder viewHolder) {
             return .5f;
+        }
+
+        /**
+         * Pirogram multi-action swipe: horizontal resting offset for a swipe
+         * that did not complete (swipeDir == 0). Returning a non-zero value
+         * leaves the row shifted by that amount (revealing an action panel)
+         * instead of snapping back to 0. Default 0 keeps stock behaviour.
+         */
+        public float getSwipeCancelTargetX(@NonNull ViewHolder viewHolder) {
+            return 0;
         }
 
         /**

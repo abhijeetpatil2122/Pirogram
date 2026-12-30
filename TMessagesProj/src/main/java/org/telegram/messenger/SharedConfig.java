@@ -661,6 +661,17 @@ public class SharedConfig {
             disableVoiceAudioEffects = preferences.getBoolean("disableVoiceAudioEffects", false);
             noiseSupression = preferences.getBoolean("noiseSupression", false);
             chatSwipeAction = preferences.getInt("ChatSwipeAction", -1);
+            // Pirogram: multi-action swipe took picker value 5, folders moved
+            // to 6. Migrate a stored old folders choice (5) once, so it is not
+            // silently reinterpreted as multi-action.
+            if (!preferences.getBoolean("ChatSwipeMultiMigrated", false)) {
+                if (chatSwipeAction == 5) {
+                    chatSwipeAction = SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS;
+                    preferences.edit().putInt("ChatSwipeAction", chatSwipeAction).putBoolean("ChatSwipeMultiMigrated", true).apply();
+                } else {
+                    preferences.edit().putBoolean("ChatSwipeMultiMigrated", true).apply();
+                }
+            }
             messageSeenHintCount = preferences.getInt("messageSeenCount", 3);
             emojiInteractionsHintCount = preferences.getInt("emojiInteractionsHintCount", 3);
             dayNightThemeSwitchHintCount = preferences.getInt("dayNightThemeSwitchHintCount", 3);
@@ -1572,11 +1583,11 @@ public class SharedConfig {
                 return SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE;
             }
             return chatSwipeAction;
-        } else if (!MessagesController.getInstance(currentAccount).dialogFilters.isEmpty()) {
-            return SwipeGestureSettingsView.SWIPE_GESTURE_FOLDERS;
-
         }
-        return SwipeGestureSettingsView.SWIPE_GESTURE_ARCHIVE;
+        // Pirogram default for a fresh install (no stored choice): multi-action
+        // swipe. Any choice made in Chat Settings > Swipe gesture is stored
+        // above and always wins over this default.
+        return SwipeGestureSettingsView.SWIPE_GESTURE_MULTI;
     }
 
     public static void updateChatListSwipeSetting(int newAction) {

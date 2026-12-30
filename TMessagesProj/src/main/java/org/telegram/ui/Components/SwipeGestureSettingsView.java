@@ -33,7 +33,19 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
     public static final int SWIPE_GESTURE_ARCHIVE = 2;
     public static final int SWIPE_GESTURE_MUTE = 3;
     public static final int SWIPE_GESTURE_DELETE = 4;
-    public static final int SWIPE_GESTURE_FOLDERS = 5;
+    // Pirogram multi-action swipe (concept from @designers / https://t.me/riveaux):
+    // swiping a chat row reveals pin / mute / read / archive buttons instead of
+    // firing one action. Value 5 keeps the picker contiguous when the folders
+    // option is hidden; the old folders value (5) is migrated in SharedConfig.
+    public static final int SWIPE_GESTURE_MULTI = 5;
+    public static final int SWIPE_GESTURE_FOLDERS = 6;
+
+    // Multi-action panel geometry, shared by DialogCell drawing and
+    // DialogsActivity touch handling.
+    public static final int MULTI_SWIPE_ACTION_COUNT = 4;
+    public static final int MULTI_SWIPE_SEGMENT_DP = 56;
+    public static final int MULTI_SWIPE_PANEL_DP = MULTI_SWIPE_SEGMENT_DP * MULTI_SWIPE_ACTION_COUNT;
+    public static final int MULTI_SWIPE_OPEN_THRESHOLD_DP = 100;
 
     Paint outlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     Paint filledPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -44,12 +56,12 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
 
     private NumberPicker picker;
 
-    String[] strings = new String[6];
-    int[] backgroundKeys = new int[6];
-    RLottieDrawable[] icons = new RLottieDrawable[6];
-    private final RLottieDrawable[] lastIconDrawables = new RLottieDrawable[6];
-    private final int[] lastIconColors = new int[6];
-    private final int[] lastIconBackgroundColors = new int[6];
+    String[] strings = new String[7];
+    int[] backgroundKeys = new int[7];
+    RLottieDrawable[] icons = new RLottieDrawable[7];
+    private final RLottieDrawable[] lastIconDrawables = new RLottieDrawable[7];
+    private final int[] lastIconColors = new int[7];
+    private final int[] lastIconBackgroundColors = new int[7];
 
     int currentIconIndex;
     RLottieImageView[] iconViews = new RLottieImageView[2];
@@ -69,6 +81,7 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
         strings[SWIPE_GESTURE_ARCHIVE] = LocaleController.getString(R.string.SwipeSettingsArchive);
         strings[SWIPE_GESTURE_MUTE] = LocaleController.getString(R.string.SwipeSettingsMute);
         strings[SWIPE_GESTURE_DELETE] = LocaleController.getString(R.string.SwipeSettingsDelete);
+        strings[SWIPE_GESTURE_MULTI] = LocaleController.getString(R.string.SwipeSettingsMulti);
         strings[SWIPE_GESTURE_FOLDERS] = LocaleController.getString(R.string.SwipeSettingsFolders);
 
         backgroundKeys[SWIPE_GESTURE_PIN] = Theme.key_chats_archiveBackground;
@@ -76,6 +89,7 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
         backgroundKeys[SWIPE_GESTURE_ARCHIVE] = Theme.key_chats_archiveBackground;
         backgroundKeys[SWIPE_GESTURE_MUTE] = Theme.key_chats_archiveBackground;
         backgroundKeys[SWIPE_GESTURE_DELETE] = Theme.key_dialogSwipeRemove;
+        backgroundKeys[SWIPE_GESTURE_MULTI] = Theme.key_chats_archiveBackground;
         backgroundKeys[SWIPE_GESTURE_FOLDERS] = Theme.key_chats_archivePinBackground;
 
         outlinePaint.setStyle(Paint.Style.STROKE);
@@ -307,6 +321,9 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
                     break;
                 case SWIPE_GESTURE_READ:
                     rawId = R.raw.swipe_read;
+                    break;
+                case SWIPE_GESTURE_MULTI:
+                    rawId = R.raw.swipe_pin;
                     break;
                 case SWIPE_GESTURE_FOLDERS:
                     rawId = R.raw.swipe_disabled;

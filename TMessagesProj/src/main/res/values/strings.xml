@@ -2800,6 +2800,7 @@
     <string name="SwipeSettingsMute">Mute</string>
     <string name="SwipeSettingsDelete">Delete</string>
     <string name="SwipeSettingsFolders">Change Folder</string>
+    <string name="SwipeSettingsMulti">Multi-action</string>
     <string name="SwipeUnmute">Unmute</string>
     <string name="SwipeUngroupCommunity">Ungroup</string>
     <string name="SwipeMute">Mute</string>
