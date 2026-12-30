@@ -293,8 +293,21 @@ public class ClearHistoryAlert extends BottomSheet {
                 if (dismissedDelayed) {
                     return;
                 }
-                delegate.onClearHistory(cell != null && cell.isChecked());
+                // Pirogram: black-hole clear animation (concept credit:
+                // riveauxmia/telegram-black-hole-delete). The real clear
+                // runs exactly once when the animation ends or is tapped
+                // to skip; if no overlay can be shown it runs immediately.
+                final boolean revoke = cell != null && cell.isChecked();
+                final ClearHistoryAlertDelegate clearDelegate = delegate;
                 dismiss();
+                Runnable doClear = () -> {
+                    if (clearDelegate != null) {
+                        clearDelegate.onClearHistory(revoke);
+                    }
+                };
+                if (!PirogramBlackHoleView.show(getContext(), doClear)) {
+                    doClear.run();
+                }
             });
             linearLayout.addView(clearButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 50, Gravity.LEFT | Gravity.TOP, 0, 0, 0, 0));
 
