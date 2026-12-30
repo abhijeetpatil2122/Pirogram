@@ -2,7 +2,7 @@
 """Generate Pirogram launcher-icon PNGs from committed base64 payloads.
 
 Why this exists: the rebrand was pushed through a text-only channel that
-cannot carry binary PNGs, so the 135 mipmap PNGs (20 unique images) are
+cannot carry binary PNGs, so the launcher/intro images (Navy Blue main icon, Thandle-colour alternates) are
 committed as base64 text under pirogram/icons/ and decoded here at build
 time by the generatePirogramIcons Gradle task (TMessagesProj/build.gradle),
 which runs before resource processing via preBuild.
@@ -19,7 +19,9 @@ import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ICONS_DIR = os.path.join(SCRIPT_DIR, "icons")
-ALLOWED_PREFIX = "TMessagesProj/src/main/res/mipmap-"
+ALLOWED_PREFIXES = ("TMessagesProj/src/main/res/mipmap-",
+                    "TMessagesProj/src/main/res/drawable-")
+ALLOWED_SUFFIXES = (".png", "/intro_tg_plane.webp")
 
 
 def main():
@@ -35,7 +37,7 @@ def main():
         if digest != entry["sha256"] or len(data) != entry["bytes"]:
             raise SystemExit(f"payload {payload_name} failed sha256/size check")
         for target in entry["targets"]:
-            if not target.startswith(ALLOWED_PREFIX) or ".." in target.split("/"):
+            if not target.startswith(ALLOWED_PREFIXES) or not target.endswith(ALLOWED_SUFFIXES) or ".." in target.split("/"):
                 raise SystemExit(f"refusing unexpected target path: {target}")
             dest = os.path.join(root, target)
             if os.path.exists(dest):
