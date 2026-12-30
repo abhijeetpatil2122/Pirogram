@@ -1,14 +1,14 @@
 {
  "hdpi-amber-launcher-round.b64": {
-  "sha256": "9bb5e3018c899e552517453fec5b439243724fc8fb6c86ff42cc8b9e2b31cd75",
-  "bytes": 4661,
+  "sha256": "2e8c43e577ab585065c36c3c25fdc8b73f78bcdea761d2c3f185e46afc8c0dc0",
+  "bytes": 4575,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_launcher_round.png"
   ]
  },
  "hdpi-amber-launcher.b64": {
-  "sha256": "4da3e8c467036393e66104a697f0a323edfa4440ef9a6db3cc972809fc61d408",
-  "bytes": 5353,
+  "sha256": "11511075e5e768a73d3f8ae6c8e467135f0cc32de53e8769fa652e0ec540856e",
+  "bytes": 5259,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_launcher.png"
   ]
@@ -22,27 +22,26 @@
   ]
  },
  "hdpi-emerald-launcher-round.b64": {
-  "sha256": "0f56d52339b8d665442e65d2a21a61c35f68875f496068798876119e7a9c344e",
-  "bytes": 4538,
+  "sha256": "f48208e82f583953840713df1a6bae695a809e4140473c75f4ae99ba62dd6356",
+  "bytes": 4452,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_launcher_round.png"
   ]
  },
  "hdpi-emerald-launcher.b64": {
-  "sha256": "eeb7ab40763a42df07d45cda5644cfcd8156c4529c28f68eb555cbd7db67b672",
-  "bytes": 5027,
+  "sha256": "4a813152ab5649aaa56c63e28132667c8cc0d2594ebda6062cadfead328a7e95",
+  "bytes": 4916,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_launcher.png"
   ]
  },
  "hdpi-foreground.b64": {
-  "sha256": "70cf4b5b30e86ed1d68e29ed199816423a6cbba0200add4c1399f9bb38c88201",
-  "bytes": 7226,
+  "sha256": "b924c701d3fa9ceafb1fa5df6a84bf39493e5ff2e5f03cdbea182a5dd401c507",
+  "bytes": 6824,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_foreground.png",
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_foreground_sa.png",
-   "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_background_sa.png",
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_foreground.png",
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_3_foreground_sa.png",
@@ -55,99 +54,99 @@
   ]
  },
  "hdpi-navy-launcher-round.b64": {
-  "sha256": "a387fefb7a2ada6b193ddf2344fddecf7938479bf81e4b400a2408616f9103ed",
-  "bytes": 4376,
+  "sha256": "cdc59fd6b30a4cac67cb310691539867cb7429e5062f1045c2b66ca389829fa9",
+  "bytes": 4319,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/ic_launcher_round.png"
   ]
  },
  "hdpi-navy-launcher.b64": {
-  "sha256": "0c41767c317fb5d7fb338ee97b6aa42a3754b4e4cc3bcc641af8f266d3b9e40d",
-  "bytes": 4868,
+  "sha256": "73e05a2e80a989506333bf1645354feb8e3feb4fdd38e3f7ad0ec5b6132c58b9",
+  "bytes": 4772,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/ic_launcher.png"
   ]
  },
  "hdpi-pacific-launcher-round.b64": {
-  "sha256": "8b37f74529cf52360a58cf1aa5b11b680bf71f8a046a73aeab7fde3a35c78350",
-  "bytes": 4611,
+  "sha256": "8c428c7c07396698e269499fa2232f16ae14aea3a0010e08d932142968fd61e2",
+  "bytes": 4520,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_4_launcher_round.png"
   ]
  },
  "hdpi-pacific-launcher.b64": {
-  "sha256": "c15bf74349fd5832965db77600a75973d20042f38d9c1e919a899d29a4b2f31a",
-  "bytes": 5183,
+  "sha256": "8be8246d15c9f59cb622d83e22dbc37949c81d2ce6ebfdbe256a2243d8fe0cde",
+  "bytes": 5067,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_4_launcher.png"
   ]
  },
  "hdpi-pink-launcher-round.b64": {
-  "sha256": "9c966a8fe897c36afa8357afd3b827502de7051753308efa6afa3091cb78d2d1",
-  "bytes": 4444,
+  "sha256": "d347c9ba26a34fef87f918000f1b54889b06c41627d3c4e38136b02a4a788973",
+  "bytes": 4373,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_launcher_round.png"
   ]
  },
  "hdpi-pink-launcher.b64": {
-  "sha256": "d5adf7b352c54da23583b43dc1902e56ec99991b3422dcf5256d6427c33aaecf",
-  "bytes": 5003,
+  "sha256": "a48d8a49989e33e0e5103ab89a65cdfdb8508f7a5a128f1ef9a8b57074e736c2",
+  "bytes": 4900,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_5_launcher.png"
   ]
  },
  "hdpi-purple-launcher-round.b64": {
-  "sha256": "d4b4fbd6d7fa31629f9f39de89f9e5d362af825ebebc3df16eeb46880fec10c3",
-  "bytes": 4065,
+  "sha256": "a9e480b1013dbb6b460a0ad483f2ea796aeb2aba243e505c849d3f6d588be5ba",
+  "bytes": 3973,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_launcher_round.png"
   ]
  },
  "hdpi-purple-launcher.b64": {
-  "sha256": "53fee6de943adb880bcae12dfad04261241274d427f3ea28bd76d4b45f4e3513",
-  "bytes": 4350,
+  "sha256": "308f037abbce52d1b6d13407d524fe5b892270203eda63b7964ebac09633d959",
+  "bytes": 4252,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-hdpi/icon_6_launcher.png"
   ]
  },
  "intro-plane-hdpi.b64": {
-  "sha256": "63611526eb44352fde863a9e552e00111ea3c611b00e6f16bb81ab7648fcad9d",
-  "bytes": 4610,
+  "sha256": "b2b0d9e7491952612c04d184724c6c0e38bbb92a64afe11677d1d4854402ad29",
+  "bytes": 5048,
   "targets": [
    "TMessagesProj/src/main/res/drawable-hdpi/intro_tg_plane.webp"
   ]
  },
  "intro-plane-mdpi.b64": {
-  "sha256": "6f40ffe866c652efb34428db1649bcb3815fb6e4ad8efd65efc9eeef3cfa42db",
-  "bytes": 2828,
+  "sha256": "81ccb4f017d9826e6b7557fc56473c49f48e593e4484f19e67a94caecf6939d2",
+  "bytes": 2748,
   "targets": [
    "TMessagesProj/src/main/res/drawable-mdpi/intro_tg_plane.webp"
   ]
  },
  "intro-plane-xhdpi.b64": {
-  "sha256": "89cd1051d2aeb6c43638050cfef51135cb044ba8bee2357ff9c6d404a8bbcb45",
-  "bytes": 6674,
+  "sha256": "d1c27851a6b0fae9544906dd2ffdbaabbe449eae7ce8e6010ff66118ce10af4d",
+  "bytes": 6542,
   "targets": [
    "TMessagesProj/src/main/res/drawable-xhdpi/intro_tg_plane.webp"
   ]
  },
  "intro-plane-xxhdpi.b64": {
-  "sha256": "bd40a7d569759297c5970aa48ee01455d9a142f9b096c61bfc55b4cf1222225e",
-  "bytes": 12032,
+  "sha256": "0faabc8f85d0711198d38e57eba0a37d384cac03ec10222361fec1697d191f23",
+  "bytes": 11416,
   "targets": [
    "TMessagesProj/src/main/res/drawable-xxhdpi/intro_tg_plane.webp"
   ]
  },
  "mdpi-amber-launcher-round.b64": {
-  "sha256": "9cf73367bca694d0e8818c44efe6314a1b8d0e4ac263df7027baa05726baf5aa",
-  "bytes": 2644,
+  "sha256": "16d107c8c2f27f44517e12a7bc108be9dcac5b9f5244b97f4866990f80b353a6",
+  "bytes": 2584,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_launcher_round.png"
   ]
  },
  "mdpi-amber-launcher.b64": {
-  "sha256": "6123e191e3660d5c1c19f93fa1f9a10ab84975fb68649004b1033085ab93cc2b",
-  "bytes": 2914,
+  "sha256": "6134501054e6208dfcc23e42edc101835d766e13d0959c15d831611b797e227f",
+  "bytes": 2850,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_launcher.png"
   ]
@@ -161,27 +160,26 @@
   ]
  },
  "mdpi-emerald-launcher-round.b64": {
-  "sha256": "53f39e26a64ecc96d9047f2f3ed240f37cc4f3d5e8a74cb7bf0cf6700552ff4c",
-  "bytes": 2649,
+  "sha256": "fa0c4a40e2f0da408d18d51c9417a09ddada91bb1cf19bcc777b67ad51aafdd6",
+  "bytes": 2573,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_launcher_round.png"
   ]
  },
  "mdpi-emerald-launcher.b64": {
-  "sha256": "f2e5a4bd11d833b3df7f95416cb2a4dfe44f0ed6197f6663e130973d9f93b565",
-  "bytes": 2892,
+  "sha256": "a5a0c67fde3a58803e819cd855c3dcd75789fe0a44737d058a71438cf2b3a40a",
+  "bytes": 2808,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_launcher.png"
   ]
  },
  "mdpi-foreground.b64": {
-  "sha256": "93d5b64562f8e321b4d5806f47b324a5ec738bc7bc8c496499e53e934d790b8d",
-  "bytes": 4044,
+  "sha256": "06c2478956bc52d72bfe64535cec3319050d46266690b091eaa05e78beecf6e1",
+  "bytes": 3939,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_foreground.png",
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_foreground_sa.png",
-   "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_background_sa.png",
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_foreground.png",
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_3_foreground_sa.png",
@@ -194,71 +192,71 @@
   ]
  },
  "mdpi-navy-launcher-round.b64": {
-  "sha256": "847755af98f982fd92ad14cdd6072cf698f0c72668449e570592833badd085b5",
-  "bytes": 2560,
+  "sha256": "da7dfae2312380e7167b6bcf2d697db13b27486d8b3f8570d6c05321842d2eec",
+  "bytes": 2501,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/ic_launcher_round.png"
   ]
  },
  "mdpi-navy-launcher.b64": {
-  "sha256": "670aacc17c4e18763ff34ee1d3bde8c202ebd098040e57f01e703e235bf10d5a",
-  "bytes": 2806,
+  "sha256": "59b397a8c5bbe2bec48b268f3eaa3fd447ecb9b254ee92526856ac0f906feb72",
+  "bytes": 2769,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/ic_launcher.png"
   ]
  },
  "mdpi-pacific-launcher-round.b64": {
-  "sha256": "8ecfe184a0b74fcca5b8ffab57d387b04639e1a93cca3ccfa69480994463a2b7",
-  "bytes": 2636,
+  "sha256": "627e1756cd1bede364ae1e98f4ff7f9eb192abcba3ec838f682a48c308e4a3e5",
+  "bytes": 2559,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_4_launcher_round.png"
   ]
  },
  "mdpi-pacific-launcher.b64": {
-  "sha256": "e943ddcfe5a6ddd394e030c72f9a7fa088b86275be149dba371645a98f3cca58",
-  "bytes": 2913,
+  "sha256": "49b5261c5bd78444fa484b460a08d168643501d8e711ee46710078fb54a91db8",
+  "bytes": 2847,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_4_launcher.png"
   ]
  },
  "mdpi-pink-launcher-round.b64": {
-  "sha256": "d37654fd3f040455b2547ccdc37beaf8aa8b1e061de2b5a409905df8542a16ca",
-  "bytes": 2556,
+  "sha256": "65f5a2d81ccb4717fd2dea51b27f4751db93f8040c8c9d25f37549f181ab2e0e",
+  "bytes": 2501,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_launcher_round.png"
   ]
  },
  "mdpi-pink-launcher.b64": {
-  "sha256": "2319c1f566ecdd23cf04d086fbf74efe4a46e27102166c87891c77652e1f3bc7",
-  "bytes": 2818,
+  "sha256": "6fa8c8235884fd8f9d22b5e5e9b21c2a79b415f13b0116c95087a0accfa96d60",
+  "bytes": 2780,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_5_launcher.png"
   ]
  },
  "mdpi-purple-launcher-round.b64": {
-  "sha256": "8bbd5122a492016a40595a9cfb678ad378d6bc60b1e2574100060956f0104934",
-  "bytes": 2391,
+  "sha256": "c9b68fcdff4f43dd6d116c1aa072bbc543e9dff5086cb854af8ee43f97620708",
+  "bytes": 2323,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_launcher_round.png"
   ]
  },
  "mdpi-purple-launcher.b64": {
-  "sha256": "22e2e4e9b1227af305f2c8625a0e43b0bc209ebc55733969e4abc6d0d55eecdf",
-  "bytes": 2573,
+  "sha256": "aa404bf1dd463bc704ce8315e57b21d44e8f76f8cb1ca9691be50021dcddc16b",
+  "bytes": 2503,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-mdpi/icon_6_launcher.png"
   ]
  },
  "xhdpi-amber-launcher-round.b64": {
-  "sha256": "28de8fd117154534c6f364ec2d76fdf0673ee271bf5bb301f98a3a94c112c9b8",
-  "bytes": 7102,
+  "sha256": "421fe197668663c99a1fac04ba54a72cd674a2ab6cfadcae00993744cb9fdee5",
+  "bytes": 6861,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_launcher_round.png"
   ]
  },
  "xhdpi-amber-launcher.b64": {
-  "sha256": "1979b717193aa33aa5b4bf073dbc40fd5d7ea1aeab21e6af696e2fa5ad701785",
-  "bytes": 8204,
+  "sha256": "ea78615a971627ce3fbc572c0e64ba3898b5c3ba3518ebd01062c87048eeda54",
+  "bytes": 7994,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_launcher.png"
   ]
@@ -272,27 +270,26 @@
   ]
  },
  "xhdpi-emerald-launcher-round.b64": {
-  "sha256": "bbe848d3959da3311688ed856e0f8ad9b662928167e7f116e5a0a32cb7d47e0c",
-  "bytes": 6935,
+  "sha256": "8e18648da4b8f0bb6859904b89c88d8e55d340d41ad762237f4f96e617894c4a",
+  "bytes": 6675,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_launcher_round.png"
   ]
  },
  "xhdpi-emerald-launcher.b64": {
-  "sha256": "a93f3f32e58b2d5e61a68ee6df55f718e537b96f35674c3b5817f7ba26a6c74d",
-  "bytes": 7741,
+  "sha256": "a2061b3c3294a8dfd6f3425ab5371d7d2ff1bbecf0d7c38e02fac00c1b4736d7",
+  "bytes": 7465,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_launcher.png"
   ]
  },
  "xhdpi-foreground.b64": {
-  "sha256": "0f8003dc8b8138368ab912bdf3d2f776a09a68df12be669f66d01f0898d5c1ac",
-  "bytes": 10889,
+  "sha256": "353488041eac15935211e45be4601dcf50a3e44efcf3cd1cb5baad86e96f4f5e",
+  "bytes": 10241,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_foreground.png",
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_foreground_sa.png",
-   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_background_sa.png",
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_foreground.png",
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_3_foreground_sa.png",
@@ -305,71 +302,71 @@
   ]
  },
  "xhdpi-navy-launcher-round.b64": {
-  "sha256": "da6badc12c3ebfedc21939339db20d17b5c256b8410ca91f418a0aa9bed82d98",
-  "bytes": 6499,
+  "sha256": "4fb1ec3343f078c9be2fdac02364d96877c460f3aee77544588daea9bf83494c",
+  "bytes": 6270,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/ic_launcher_round.png"
   ]
  },
  "xhdpi-navy-launcher.b64": {
-  "sha256": "4154da911b8097c824797440bae8625dd65031311b73f87e4d921db2223a32fd",
-  "bytes": 7204,
+  "sha256": "3e2e56fd96914387dec7b3e94d42bba6a53a31917f5db57577bc3b0187c3363d",
+  "bytes": 6957,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/ic_launcher.png"
   ]
  },
  "xhdpi-pacific-launcher-round.b64": {
-  "sha256": "65bd1f820885c5ecd626a3c5c9935f569911cafc5f70d0cdf3173a940971f61c",
-  "bytes": 6842,
+  "sha256": "3a8f89e75b9b6f5b67927fd19dcafd59641d045fd32cb29c9393a0e5bad96fe2",
+  "bytes": 6648,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_4_launcher_round.png"
   ]
  },
  "xhdpi-pacific-launcher.b64": {
-  "sha256": "b30d55be1be640822ae0233fa21acdcb31d85e486113276f50a042db2edc0ffe",
-  "bytes": 7815,
+  "sha256": "974a328b89f648afeea4a16e88b16ee7c6f1dc06851681927088bee56a1e61bb",
+  "bytes": 7606,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_4_launcher.png"
   ]
  },
  "xhdpi-pink-launcher-round.b64": {
-  "sha256": "a47cd3924363f4f537b12d8f967494c92fc12a407b8530dc81a21bc4a7ca9c0a",
-  "bytes": 6761,
+  "sha256": "f7602ae638b0ceca9d258f70dbfe82dc793b80e06de1685e3e014817c387cd3b",
+  "bytes": 6568,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_launcher_round.png"
   ]
  },
  "xhdpi-pink-launcher.b64": {
-  "sha256": "e83378e4648ac3a6f20b935f1aef93589508e8d33b5bf3a39fb00ba748d9ab6e",
-  "bytes": 7519,
+  "sha256": "54c7eb74b2098a76cb3f82074a92c3967425d2801c1014faae24429a013d2d81",
+  "bytes": 7314,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_5_launcher.png"
   ]
  },
  "xhdpi-purple-launcher-round.b64": {
-  "sha256": "fdd9ad5c95368a0eb148c1c4598c3d918259dfebbfcc7cb9166ffbda8a1bb255",
-  "bytes": 6192,
+  "sha256": "a6111d515f0fcb2ad715604effc73baf8bc931a28bd65f1f6e674c60895d058a",
+  "bytes": 6022,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_launcher_round.png"
   ]
  },
  "xhdpi-purple-launcher.b64": {
-  "sha256": "0887c799065629320af6d9bf4374cdbfaf6df87fcbfd2523248be091430826c2",
-  "bytes": 6672,
+  "sha256": "dae2891c2e261e7aa5ae13f64c7240dae0f52110fa56c530ffa3170b67e1c9eb",
+  "bytes": 6453,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xhdpi/icon_6_launcher.png"
   ]
  },
  "xxhdpi-amber-launcher-round.b64": {
-  "sha256": "fb8c5a2fdf75ec203a6d75630843a80922773e098b2456d8162fbda656470f5d",
-  "bytes": 12648,
+  "sha256": "4d89e59510a539474f2fbd8d1f24236541152400e8ee91400c19510811a8c05c",
+  "bytes": 12254,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_launcher_round.png"
   ]
  },
  "xxhdpi-amber-launcher.b64": {
-  "sha256": "9dec0417105e740b5307eecf6a7ed387cf5f83c9f6b9e9e0a0f69e785eb80ce4",
-  "bytes": 14263,
+  "sha256": "1f1f8d402f0bbaa0bb39242b5b257209989b9f36df67450fc5d626260f7a5dc3",
+  "bytes": 13792,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_launcher.png"
   ]
@@ -383,27 +380,26 @@
   ]
  },
  "xxhdpi-emerald-launcher-round.b64": {
-  "sha256": "b5821a0981b86966024f01c508728cdd1649581ff3da06c2ae4879fa1b91ced8",
-  "bytes": 12014,
+  "sha256": "c4e1be2bf6a886ebaea54cb539cf5e616f56cdf234475a1ceaca9f2ed3395e98",
+  "bytes": 11530,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_launcher_round.png"
   ]
  },
  "xxhdpi-emerald-launcher.b64": {
-  "sha256": "f3d51a96ee020e18e07e38baacfd15072355f2c15a04597a5767858567a76e88",
-  "bytes": 13206,
+  "sha256": "e0cca1517f5f1687aa69687bdc1ac651386212cef7810c562566466853f33163",
+  "bytes": 12707,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_launcher.png"
   ]
  },
  "xxhdpi-foreground.b64": {
-  "sha256": "8cc80adc9f2e99c64d3bbde2d27c72711685e290bbec7d82e4a906d1293d4d2a",
-  "bytes": 19684,
+  "sha256": "7de278afec95aef3a6abad4d2a01ba8da1c513908d30741deb744fbf68fee0f1",
+  "bytes": 18229,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_foreground.png",
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_foreground_sa.png",
-   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_background_sa.png",
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_foreground.png",
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_3_foreground_sa.png",
@@ -416,71 +412,71 @@
   ]
  },
  "xxhdpi-navy-launcher-round.b64": {
-  "sha256": "f971895feea2ce86da1f00287f2b012f361e0535cd3a36a702328a53fb198c7d",
-  "bytes": 11324,
+  "sha256": "0d6963bce4ebc1dc8e149013f6134c6075301f5a6f5574b6f45825dc3b2e6c5e",
+  "bytes": 10902,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/ic_launcher_round.png"
   ]
  },
  "xxhdpi-navy-launcher.b64": {
-  "sha256": "abb4b5729785417c7cecb79736102a644a12f26d79be7502ddffef7d9f9e6bae",
-  "bytes": 12207,
+  "sha256": "6c5b8e40b91386dcbcee61c3ffbab5bb27269e01acb40eaacb08118a1b75c46b",
+  "bytes": 11755,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/ic_launcher.png"
   ]
  },
  "xxhdpi-pacific-launcher-round.b64": {
-  "sha256": "4c68083615de7fec7b718d2e769f244372424132e2b50dbdca57506172edf475",
-  "bytes": 12029,
+  "sha256": "e86f0fa232d346f35b58d4e13a72e4b80cef7fa84e111ee5f9af332225184863",
+  "bytes": 11590,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_4_launcher_round.png"
   ]
  },
  "xxhdpi-pacific-launcher.b64": {
-  "sha256": "c5ea67d04e94b889c8bd8c9b9b4d0499f1d5f5d4dd88cec10017c3f800cd7081",
-  "bytes": 13288,
+  "sha256": "ebf8c40a0f7059ac0bc15ce12411fd487d3d85b7e5fdcffdf635b1859c1569bc",
+  "bytes": 12760,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_4_launcher.png"
   ]
  },
  "xxhdpi-pink-launcher-round.b64": {
-  "sha256": "3124e8be17e2b23dea1cd08660aede8bba1ed17cc6f7c3cbeebbd93dbf31576e",
-  "bytes": 11563,
+  "sha256": "cf3695cb1ef2805e37000aa13f47eea4b6472a1b9e6245507ca4570088a55ace",
+  "bytes": 11181,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_launcher_round.png"
   ]
  },
  "xxhdpi-pink-launcher.b64": {
-  "sha256": "8b09a50fd684b973629d5587dd24350608309ac4961519d8860d8b575e7726ec",
-  "bytes": 12639,
+  "sha256": "5adbba425658b018ee23537ad1719c80cb6157c0109ffbb45e4e5a46e607764d",
+  "bytes": 12181,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_5_launcher.png"
   ]
  },
  "xxhdpi-purple-launcher-round.b64": {
-  "sha256": "0bcf928a14f765ee9619527fe87bd6e1f93da1d4e444bd7738fca834c41c1a70",
-  "bytes": 10790,
+  "sha256": "04c3f00cd987fe613810214cb8f2273842a080c080be440d720a01aefc0598b9",
+  "bytes": 10416,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_launcher_round.png"
   ]
  },
  "xxhdpi-purple-launcher.b64": {
-  "sha256": "466a24e4d42233c30a6b9275621d73637e13fbbada98a3fa02c2f01446602e01",
-  "bytes": 11531,
+  "sha256": "fdddd59524226ed9a1d0d448e1d14198cb6d2cd844b69d616743362572e02e0a",
+  "bytes": 11128,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_6_launcher.png"
   ]
  },
  "xxxhdpi-amber-launcher-round.b64": {
-  "sha256": "7a9a766ee96f2f4e959e4dbb05455abb800325c1c691a49c30356dbd2a26fcc4",
-  "bytes": 18771,
+  "sha256": "314edd5ddee1bcc6b99a09b286ddb936ce4a7ad74c6bddbba32e99c7e1774268",
+  "bytes": 17802,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_launcher_round.png"
   ]
  },
  "xxxhdpi-amber-launcher.b64": {
-  "sha256": "2da3f8f7b3aa71b7f43a4c223da4de480b47677dc2f73090c93b7a72352be310",
-  "bytes": 20966,
+  "sha256": "3edcfaa13ffa3af2247d67041595d72aea9a3a22e1d7534ca7b9edd28e236073",
+  "bytes": 19979,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_launcher.png"
   ]
@@ -494,27 +490,26 @@
   ]
  },
  "xxxhdpi-emerald-launcher-round.b64": {
-  "sha256": "bfa3e655a56f6789dee168807ecdacb11e5c06f6c840575a6f6083d02a3954bc",
-  "bytes": 17872,
+  "sha256": "73560c550190797bd124daceeac2f162f940f8eabe994511235afc7d73fd8869",
+  "bytes": 17015,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_launcher_round.png"
   ]
  },
  "xxxhdpi-emerald-launcher.b64": {
-  "sha256": "0ce59d3cc96b3af5dca39e570fa092669a87a0dcdb1477b0fbb9bf4e9cb57634",
-  "bytes": 19533,
+  "sha256": "8f7efb14f50d0468025e8a60893e33d13e1a631a533caefdb6012a723e2e5bf9",
+  "bytes": 18574,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_launcher.png"
   ]
  },
  "xxxhdpi-foreground.b64": {
-  "sha256": "3429d1bd399c81c6017b29c2e0204bb86379df38d2e02d7f5672d91757f75e7a",
-  "bytes": 30388,
+  "sha256": "de9d0fbfbb79f602c744e55a86e3577b5c43a1e80754cabfc4e21c5597c18769",
+  "bytes": 27851,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_foreground.png",
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_foreground_sa.png",
-   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_background_sa.png",
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_foreground.png",
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_foreground_round.png",
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_3_foreground_sa.png",
@@ -527,59 +522,94 @@
   ]
  },
  "xxxhdpi-navy-launcher-round.b64": {
-  "sha256": "211802216cb99919c003aa9be384134feff0c9504743be7cefce18c70868968a",
-  "bytes": 16708,
+  "sha256": "59f6e66b04f86d8a87ff2aacf0f6679c2bbdacbb359c54f4bc94b605b4b82a6b",
+  "bytes": 15952,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
   ]
  },
  "xxxhdpi-navy-launcher.b64": {
-  "sha256": "767c8a7d3a82b2c0e30e795261431dec43c9399f3093381e5737415015d0136e",
-  "bytes": 17973,
+  "sha256": "31cd60d76e205370332765bf8cbb6df7e911c7cdfa42e767987e2e9e68d1c96f",
+  "bytes": 17138,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
   ]
  },
  "xxxhdpi-pacific-launcher-round.b64": {
-  "sha256": "b35dc92d8e1a391355ba4dec263aa56e1481eb175bd804cfa9e86378075f94cd",
-  "bytes": 17838,
+  "sha256": "05a35fe21ea0c169dcc2a3a7ce6f7a772ef788c9cd91c2c2e4056c97d230ce19",
+  "bytes": 17035,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_4_launcher_round.png"
   ]
  },
  "xxxhdpi-pacific-launcher.b64": {
-  "sha256": "128666f23b283ab0390fbce13698a073a9eeef457609aa7de787ff7f2410497c",
-  "bytes": 19637,
+  "sha256": "1ade90c12d332e38420432b71afd3459d515d4bcd451404866d0158f12f1c85b",
+  "bytes": 18728,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_4_launcher.png"
   ]
  },
  "xxxhdpi-pink-launcher-round.b64": {
-  "sha256": "4e8208e840038cbc4d644e449c11cf123a59ce0e866ba58824a105f7de2d023a",
-  "bytes": 17207,
+  "sha256": "3f26b87026cce3a489c7ad94bc88cf116878d112dfa4c6d709fa05bbd1296547",
+  "bytes": 16443,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_launcher_round.png"
   ]
  },
  "xxxhdpi-pink-launcher.b64": {
-  "sha256": "4825c947dd38986f498230f127114547a3013cf3881c2004dc3f6d8e7bba745f",
-  "bytes": 18708,
+  "sha256": "fbeebac5db43c897d6afeda0c30e328d4ff5c171959327c97a2cf4f378aa9322",
+  "bytes": 17861,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_5_launcher.png"
   ]
  },
  "xxxhdpi-purple-launcher-round.b64": {
-  "sha256": "671ba34e294e7153508d5fd56f4b25cf70943a8d1878abcbc2e031e9d12028d3",
-  "bytes": 16192,
+  "sha256": "31a2ae0d69fc0a0e53a260369a1192d653b6957ffc5504e3c89501252ddbaf87",
+  "bytes": 15351,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_launcher_round.png"
   ]
  },
  "xxxhdpi-purple-launcher.b64": {
-  "sha256": "1fa86260d5e2728f937e9ffc5e2afa8ae5694bb2a8be7aeab341276b2197727e",
-  "bytes": 17320,
+  "sha256": "85a26fa30fa36786c1ecfb423d0c308804e6f7bf4f0643c0e5ab0b74a92874a8",
+  "bytes": 16452,
   "targets": [
    "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_6_launcher.png"
+  ]
+ },
+ "mdpi-amber-background-sa.b64": {
+  "sha256": "8811999c98d7a3d1ffe02538460f18a25a4f100d7010d696024e70317871b93a",
+  "bytes": 5121,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-mdpi/icon_2_background_sa.png"
+  ]
+ },
+ "hdpi-amber-background-sa.b64": {
+  "sha256": "e55e83b26d139fc92ca6988064288182037017a149ea02b1e7289b6a1f129c19",
+  "bytes": 8612,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-hdpi/icon_2_background_sa.png"
+  ]
+ },
+ "xhdpi-amber-background-sa.b64": {
+  "sha256": "3189f449de96e5d948a666bb42d6e0d2fba429bd13626a82024105784b028380",
+  "bytes": 12103,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xhdpi/icon_2_background_sa.png"
+  ]
+ },
+ "xxhdpi-amber-background-sa.b64": {
+  "sha256": "027c1554bb92094f9648cfe70624ea5b5c65ce624c880bbc0fc74606d09b3f5b",
+  "bytes": 19713,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxhdpi/icon_2_background_sa.png"
+  ]
+ },
+ "xxxhdpi-amber-background-sa.b64": {
+  "sha256": "8267b8eb4d20ab9ce61abfccc8a09ae893614b6c7c0ed155965e6a134a80eb4d",
+  "bytes": 28578,
+  "targets": [
+   "TMessagesProj/src/main/res/mipmap-xxxhdpi/icon_2_background_sa.png"
   ]
  }
 }
