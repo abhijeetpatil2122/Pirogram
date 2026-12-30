@@ -141,6 +141,14 @@ android {
         }
     }
 
+    // Pirogram: -PpirogramAbi=arm64-v8a builds a single-ABI test APK
+    // (much smaller download, much faster native compile).
+    if (project.hasProperty('pirogramAbi')) {
+        productFlavors.all {
+            ndk.abiFilters = [project.property('pirogramAbi')]
+        }
+    }
+
     defaultConfig.versionCode = Integer.parseInt(APP_VERSION_CODE)
 
     defaultConfig {
