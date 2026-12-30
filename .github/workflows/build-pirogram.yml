@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BUILD_TYPE: ${{ inputs.build_type || 'test' }}
+      CCACHE_DIR: /home/runner/.ccache
+      CCACHE_MAXSIZE: 3G
+      CCACHE_COMPRESS: "true"
     timeout-minutes: 350
     steps:
       - name: Read trigger file
@@ -39,26 +42,39 @@ jobs:
           df -h
 
       - name: Checkout with submodules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
           fetch-depth: 1
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
 
       - name: Cache Gradle
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-
+
+      - name: Install ccache (native compile cache)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ccache
+          ccache --version | head -1
+
+      - name: Cache ccache
+        uses: actions/cache@v5
+        with:
+          path: ~/.ccache
+          key: ccache-arm64-${{ github.sha }}
+          restore-keys: ccache-arm64-
 
       - name: Install Android SDK packages
         run: |
@@ -102,6 +118,12 @@ jobs:
           sed -i 's|public static boolean SUPPORTS_FPNV = true;|public static boolean SUPPORTS_FPNV = false;|' "$BV"
           grep -q "APP_ID = ${TELEGRAM_API_ID};" "$BV"
 
+          # Native compile cache: route NDK clang through ccache (CI only, no repo change)
+          BG=TMessagesProj/build.gradle
+          grep -q "arguments '-DANDROID_STL=c++_static'" "$BG"
+          sed -i "s|arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23'|arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23', '-DCMAKE_C_COMPILER_LAUNCHER=ccache', '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache'|" "$BG"
+          grep -q "CMAKE_CXX_COMPILER_LAUNCHER=ccache" "$BG"
+
           if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
             echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > TMessagesProj_App/google-services.json
           fi
@@ -134,9 +156,13 @@ jobs:
           find . -path '*/build/outputs/apk/*' -name '*.apk' -print
           exit $status
 
+      - name: ccache stats
+        if: always()
+        run: ccache --show-stats || true
+
       - name: Upload build log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pirogram-build-log
           path: build.log
@@ -144,7 +170,7 @@ jobs:
           retention-days: 14
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pirogram-${{ env.BUILD_TYPE }}-apk
           path: "**/build/outputs/apk/**/*.apk"
