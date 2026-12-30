@@ -145,6 +145,8 @@ import com.google.zxing.common.detector.MathUtils;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.pirogram.MoneySheets;
+import org.telegram.messenger.pirogram.MoneySpans;
 import org.telegram.messenger.AppGlobalConfig;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BotForumHelper;
@@ -1302,6 +1304,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_SEND_MONEY = 117;
     public final static int OPTION_STOP_LIVE_LOCATION = 118;
     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
+    public final static int OPTION_CONVERT_PRICES = 120; // Pirogram
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -35054,6 +35057,13 @@ public class ChatActivity extends BaseFragment implements
                 presentFragment(fragment);
                 break;
             }
+            case OPTION_CONVERT_PRICES: {
+                // Pirogram: list every price in the message converted to INR.
+                CharSequence pricesText = MoneySpans.hasPrices(selectedObject.messageText)
+                        ? selectedObject.messageText : selectedObject.caption;
+                MoneySheets.showAllPrices(getParentActivity(), pricesText);
+                break;
+            }
             case OPTION_COPY: {
                 final TL_iv.RichMessage copyRichMessage = selectedObject.messageOwner != null ? selectedObject.messageOwner.rich_message : null;
                 if (selectedObject.isDice()) {
@@ -38285,6 +38295,20 @@ public class ChatActivity extends BaseFragment implements
 
     private void didPressMessageUrl(CharacterStyle url, boolean longPress, MessageObject messageObject, ChatMessageCell cell) {
         if (url == null || getParentActivity() == null) {
+            return;
+        }
+        // Pirogram: tapped price / cashtag spans open their own sheets.
+        if (url instanceof MoneySpans.PriceSpan) {
+            MoneySheets.showPrice(getParentActivity(), ((MoneySpans.PriceSpan) url).price);
+            if (cell != null) {
+                cell.resetPressedLink(-1);
+            }
+            return;
+        } else if (url instanceof MoneySpans.CashtagSpan) {
+            MoneySheets.showCashtag(getParentActivity(), ((MoneySpans.CashtagSpan) url).ticker);
+            if (cell != null) {
+                cell.resetPressedLink(-1);
+            }
             return;
         }
         boolean noforwards = isPeerNoForwards() || (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards);
@@ -47220,6 +47244,12 @@ public class ChatActivity extends BaseFragment implements
     ) {
         final MessageObject message = selectedObject;
         final MessageObject.GroupedMessages groupedMessages = selectedObjectGroup;
+        // Pirogram: "Convert prices" when the message contains prices.
+        if (message != null && (MoneySpans.hasPrices(message.messageText) || MoneySpans.hasPrices(message.caption))) {
+            items.add("Convert prices");
+            options.add(OPTION_CONVERT_PRICES);
+            icons.add(R.drawable.msg_translate);
+        }
         final int type = getMessageType(message);
         final boolean isEphemeral = message.isEphemeral();
         final boolean isEphemeralFromBot = isEphemeral && !message.isOut();

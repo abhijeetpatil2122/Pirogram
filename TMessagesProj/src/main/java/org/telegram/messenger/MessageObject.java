@@ -52,6 +52,7 @@ import androidx.core.graphics.ColorUtils;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.browser.Browser;
+import org.telegram.messenger.pirogram.MoneySpans;
 import org.telegram.messenger.ringtone.RingtoneDataStore;
 import org.telegram.messenger.utils.tlutils.AmountUtils;
 import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
@@ -7973,6 +7974,9 @@ public class MessageObject {
             applyTimestampsHighlightForReplyMsg(caption);
             if (captionLinksHidden) {
                 removeLinks(caption);
+            } else {
+                // Pirogram: tappable prices and cashtags in captions too.
+                MoneySpans.apply(caption);
             }
         }
     }
@@ -8912,6 +8916,8 @@ public class MessageObject {
             removeLinks(messageText);
             return false;
         }
+        // Pirogram: tappable prices ($100, 100 USD) and cashtags ($GRAM).
+        MoneySpans.apply(messageText);
         return hasUrls;
     }
 
