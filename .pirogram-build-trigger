@@ -1,3 +1,3 @@
 build_type=test
-requested=2026-12-30T12:01 IST
-reason=features batch 8 features plus identity fixes
+requested=2026-12-30T13:16 IST
+reason=features batch retry after lambda compile fix fa0b66f
