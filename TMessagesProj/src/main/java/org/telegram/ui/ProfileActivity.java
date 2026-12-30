@@ -132,6 +132,7 @@ import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import org.telegram.PhoneFormat.PhoneFormat;
+import org.telegram.messenger.PirogramPrefs;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -493,6 +494,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private boolean isTopic;
     private boolean openSimilar;
     public boolean myProfile;
+    // Pirogram: own phone number is spoiler-hidden until tapped (tap again re-hides).
+    private boolean pirogramPhoneRevealed;
     public boolean openGifts;
     public int openGiftsCollection;
     public boolean openGiftsUpgradable;
@@ -8108,6 +8111,22 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         } else if (position == noteRow) {
 
         } else if (position == phoneRow || position == numberRow) {
+            // Pirogram: tap own phone row toggles the spoiler. Copy/edit stay on
+            // long-press (see onItemLongClick) and the numberRow edit flow below
+            // is reached again once revealed. Other users' rows are untouched.
+            if (position == numberRow || (myProfile && userId == getUserConfig().getClientUserId())) {
+                if (!pirogramPhoneRevealed) {
+                    pirogramPhoneRevealed = true;
+                    if (listAdapter != null) listAdapter.notifyItemChanged(position);
+                    return true;
+                } else if (position == phoneRow) {
+                    pirogramPhoneRevealed = false;
+                    if (listAdapter != null) listAdapter.notifyItemChanged(position);
+                    return true;
+                }
+                // numberRow revealed: fall through to the change-phone flow;
+                // re-hide on next visit since this flag is per-fragment.
+            }
             if (editRow(view, position)) return true;
 
             final TLRPC.User user = getMessagesController().getUser(userId);
@@ -14363,6 +14382,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             phoneNumber = null;
                         }
                         isFragmentPhoneNumber = phoneNumber != null && phoneNumber.matches("888\\d{8}");
+                        if (myProfile && phoneNumber != null && !pirogramPhoneRevealed) {
+                            text = PirogramPrefs.maskPhone(text);
+                        }
                         detailCell.setTextAndValue(text, LocaleController.getString(isFragmentPhoneNumber ? R.string.AnonymousNumber : R.string.PhoneMobile), false);
                     } else if (position == noteRow) {
                         final TLRPC.UserFull userInfo = getMessagesController().getUserFull(userId);
@@ -14453,6 +14475,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             value = PhoneFormat.getInstance().format("+" + user.phone);
                         } else {
                             value = LocaleController.getString(R.string.NumberUnknown);
+                        }
+                        if (!pirogramPhoneRevealed && user != null && user.phone != null && user.phone.length() != 0) {
+                            value = PirogramPrefs.maskPhone(value);
                         }
                         detailCell.setTextAndValue(value, LocaleController.getString(R.string.TapToChangePhone), true);
                         detailCell.setContentDescriptionValueFirst(false);
