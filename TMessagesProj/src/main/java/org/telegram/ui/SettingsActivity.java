@@ -78,6 +78,7 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.PirogramPrefs;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.SharedPrefsHelper;
@@ -124,6 +125,7 @@ import org.telegram.ui.Components.ShareAlert;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.TextHelper;
 import org.telegram.ui.Components.UItem;
+import org.telegram.ui.Components.glass.GlassTabView;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
@@ -182,6 +184,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
     private ImageView cameraImageView;
     private TextView titleView;
     private TextView subtitleView;
+    // Pirogram: settings-header phone is spoiler-hidden until the subtitle is tapped.
+    private boolean pirogramPhoneRevealed;
     private TextView versionView;
     public boolean hasMainTabs;
 
@@ -453,6 +457,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         subtitleView.setGravity(Gravity.CENTER);
         subtitleView.setSingleLine();
         subtitleView.setEllipsize(TextUtils.TruncateAt.END);
+        subtitleView.setOnClickListener(v -> {
+            pirogramPhoneRevealed = !pirogramPhoneRevealed;
+            setInfo();
+        });
         topView.addView(subtitleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 168 - 12, 0, 0));
 
         versionView = new TextView(context);
@@ -528,8 +536,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         avatarView.setForUserOrChat(user, avatarDrawable);
         titleView.setText(UserObject.getUserName(user));
         final StringBuilder sb = new StringBuilder();
-        if (user != null) {
-            sb.append(PhoneFormat.getInstance().format("+" + user.phone));
+        if (user != null && user.phone != null) {
+            final String formattedPhone = PhoneFormat.getInstance().format("+" + user.phone);
+            sb.append(pirogramPhoneRevealed ? formattedPhone : PirogramPrefs.maskPhone(formattedPhone));
         }
         final String username = UserObject.getPublicUsername(user);
         if (username != null) {
@@ -803,6 +812,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         items.add(SettingCell.Factory.of(8, IconBackgroundColors.CYAN.top, IconBackgroundColors.CYAN.bottom, R.drawable.settings_devices, getString(R.string.SettingsDevices), getString(R.string.SettingsDevicesInfo)));
         items.add(SettingCell.Factory.of(9, IconBackgroundColors.ORANGE_DEEP.top, IconBackgroundColors.ORANGE_DEEP.bottom, R.drawable.settings_power, getString(R.string.SettingsPowerSaving), getString(R.string.SettingsPowerSavingInfo)));
         items.add(SettingCell.Factory.of(10, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_language, getString(R.string.SettingsLanguage), LocaleController.getCurrentLanguageName()));
+        // Pirogram: compact floating nav (labels hidden, larger icons), opt-in.
+        items.add(SettingCell.Factory.of(100, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_chat, "Pirogram compact nav", "Hide tab labels, larger icons", PirogramPrefs.isCompactNav() ? "On" : "Off"));
 
         items.add(UItem.asShadow(null));
         if (!walletAbove && getMessagesController().config.walletAvailable.get()) {
@@ -934,6 +945,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             case 10:
                 presentSettingFragment(new LanguageSelectActivity());
                 break;
+            case 100: {
+                final boolean enabled = !PirogramPrefs.isCompactNav();
+                PirogramPrefs.setCompactNav(enabled);
+                GlassTabView.refreshMainTabsCompactNav();
+                if (listView != null) listView.adapter.update(true);
+                break;
+            }
 
             case 11:
                 presentSettingFragment(new PremiumPreviewFragment("settings"));

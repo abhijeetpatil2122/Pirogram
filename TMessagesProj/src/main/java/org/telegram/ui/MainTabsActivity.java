@@ -385,6 +385,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
         tabs[INDEX_CALLS].setOnLongClickListener(this::openCallsSelector);
         tabs[INDEX_PROFILE].setOnLongClickListener(this::openAccountSelector);
+        setupPirogramAccountSwipe(tabs[INDEX_PROFILE]);
 
         tabsView.addTabToIgnoreClick(tabs[INDEX_CHATS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_NEWS]);
@@ -673,6 +674,119 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             pendingFolderId = folderId;
             selectTab(positionChats(), true);
             viewPager.scrollToPosition(positionChats());
+        }
+    }
+
+    // Pirogram account switcher: vertical swipe on the Profile tab/avatar
+    // switches accounts (up = next, down = previous, wrapping), with a
+    // preview pill naming the target account while dragging. Concept
+    // credited to VaxobjanovDev/telegram-account-change (ISC), a React/
+    // TypeScript web showcase of vertical avatar swipe + liquid-glass nav;
+    // this is an independent Java reimplementation, no code copied.
+    // Tap still opens Profile, long-press still opens the account selector:
+    // the listener only consumes the gesture once it is clearly vertical.
+    private TextView pirogramAccountPreviewPill;
+    private float pirogramSwipeStartX, pirogramSwipeStartY;
+    private boolean pirogramSwipeTracking;
+    private int pirogramSwipeTargetAccount = -1;
+
+    private ArrayList<Integer> pirogramActivatedAccounts() {
+        final ArrayList<Integer> accounts = new ArrayList<>();
+        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+            if (UserConfig.getInstance(a).isClientActivated()) {
+                accounts.add(a);
+            }
+        }
+        Collections.sort(accounts, (o1, o2) -> Long.compare(
+            UserConfig.getInstance(o1).loginTime, UserConfig.getInstance(o2).loginTime));
+        return accounts;
+    }
+
+    private int pirogramAccountInDirection(int direction) {
+        final ArrayList<Integer> accounts = pirogramActivatedAccounts();
+        if (accounts.size() < 2) return -1;
+        int index = accounts.indexOf(currentAccount);
+        if (index < 0) index = 0;
+        return accounts.get((index + direction + accounts.size()) % accounts.size());
+    }
+
+    private void setupPirogramAccountSwipe(View profileTab) {
+        profileTab.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    pirogramSwipeStartX = event.getRawX();
+                    pirogramSwipeStartY = event.getRawY();
+                    pirogramSwipeTracking = false;
+                    pirogramSwipeTargetAccount = -1;
+                    return false;
+                case MotionEvent.ACTION_MOVE: {
+                    final float dx = event.getRawX() - pirogramSwipeStartX;
+                    final float dy = event.getRawY() - pirogramSwipeStartY;
+                    if (!pirogramSwipeTracking
+                            && Math.abs(dy) > dp(24) && Math.abs(dy) > Math.abs(dx) * 1.5f) {
+                        pirogramSwipeTracking = true;
+                    }
+                    if (pirogramSwipeTracking) {
+                        final int target = pirogramAccountInDirection(dy < 0 ? 1 : -1);
+                        if (target >= 0) {
+                            pirogramSwipeTargetAccount = target;
+                            showPirogramAccountPreview(target);
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+                case MotionEvent.ACTION_UP:
+                    if (pirogramSwipeTracking) {
+                        hidePirogramAccountPreview();
+                        final int target = pirogramSwipeTargetAccount;
+                        pirogramSwipeTracking = false;
+                        pirogramSwipeTargetAccount = -1;
+                        if (target >= 0 && target != currentAccount
+                                && LaunchActivity.instance != null) {
+                            LaunchActivity.instance.switchToAccount(target, true);
+                        }
+                        return true;
+                    }
+                    return false;
+                case MotionEvent.ACTION_CANCEL:
+                    hidePirogramAccountPreview();
+                    pirogramSwipeTracking = false;
+                    pirogramSwipeTargetAccount = -1;
+                    return false;
+                default:
+                    return false;
+            }
+        });
+    }
+
+    private void showPirogramAccountPreview(int account) {
+        if (contentView == null) return;
+        if (pirogramAccountPreviewPill == null) {
+            pirogramAccountPreviewPill = new TextView(getContext());
+            pirogramAccountPreviewPill.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+            pirogramAccountPreviewPill.setTypeface(AndroidUtilities.bold());
+            pirogramAccountPreviewPill.setGravity(Gravity.CENTER);
+            pirogramAccountPreviewPill.setSingleLine();
+            pirogramAccountPreviewPill.setEllipsize(TextUtils.TruncateAt.END);
+            pirogramAccountPreviewPill.setPadding(dp(16), dp(8), dp(16), dp(8));
+            pirogramAccountPreviewPill.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
+            pirogramAccountPreviewPill.setBackground(Theme.createRoundRectDrawable(
+                dp(20), getThemedColor(Theme.key_windowBackgroundWhite)));
+            pirogramAccountPreviewPill.setElevation(dp(4));
+            contentView.addView(pirogramAccountPreviewPill, LayoutHelper.createFrame(
+                LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 24, 0, 24,
+                DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS + 12));
+        }
+        final TLRPC.User user = UserConfig.getInstance(account).getCurrentUser();
+        pirogramAccountPreviewPill.setText(UserObject.getUserName(user));
+        pirogramAccountPreviewPill.setVisibility(View.VISIBLE);
+    }
+
+    private void hidePirogramAccountPreview() {
+        if (pirogramAccountPreviewPill != null) {
+            pirogramAccountPreviewPill.setVisibility(View.GONE);
         }
     }
 

@@ -33,6 +33,7 @@ import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.PirogramPrefs;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
@@ -53,6 +54,42 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
 public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, FactorAnimator.Target, Theme.Colorable {
+    // Pirogram compact nav: main tabs register here so the Settings toggle can
+    // re-apply live without recreating MainTabsActivity. Attach tabs never register.
+    private static final java.util.Set<GlassTabView> mainTabs =
+        java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    private boolean isMainTab;
+    private boolean compactNav;
+
+    public static void refreshMainTabsCompactNav() {
+        for (GlassTabView tab : new java.util.ArrayList<>(mainTabs)) {
+            tab.setCompactNav(PirogramPrefs.isCompactNav());
+        }
+    }
+
+    /**
+     * Compact floating nav (concept credited to VaxobjanovDev/
+     * telegram-account-change, ISC, a web showcase; independent Java
+     * reimplementation): hide the label, enlarge + centre icon/avatar.
+     */
+    public void setCompactNav(boolean compact) {
+        compactNav = compact;
+        textView.setVisibility(compact ? GONE : VISIBLE);
+        if (backupImageView != null) {
+            backupImageView.setRoundRadius(dp(compact ? 16 : 11));
+            backupImageView.setLayoutParams(LayoutHelper.createFrame(
+                compact ? 32 : 22, compact ? 32 : 22,
+                Gravity.CENTER_HORIZONTAL | (compact ? Gravity.CENTER_VERTICAL : Gravity.TOP),
+                0, compact ? 0 : 5, 0, 0));
+        } else {
+            imageView.setLayoutParams(LayoutHelper.createFrame(
+                compact ? 32 : 24, compact ? 32 : 24,
+                Gravity.CENTER_HORIZONTAL | (compact ? Gravity.CENTER_VERTICAL : Gravity.TOP),
+                0, compact ? 0 : 4, 0, 0));
+        }
+        requestLayout();
+    }
+
     private final TextView textView;
     private final RLottieImageView imageView;
     private BackupImageView backupImageView;
@@ -479,6 +516,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         tab.colorSelected = Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider);
         tab.colorSelectedText = Theme.getColor(Theme.key_glass_tabSelectedText, resourcesProvider);
         tab.applyColors();
+        tab.isMainTab = true;
+        mainTabs.add(tab);
+        tab.setCompactNav(PirogramPrefs.isCompactNav());
         return tab;
     }
 
@@ -500,6 +540,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         tab.colorSelected = Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider);
         tab.colorSelectedText = Theme.getColor(Theme.key_glass_tabSelectedText, resourcesProvider);
         tab.applyColors();
+        tab.isMainTab = true;
+        mainTabs.add(tab);
+        tab.setCompactNav(PirogramPrefs.isCompactNav());
         return tab;
     }
 
@@ -586,6 +629,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     @Override
     public float measureTextWidth() {
+        if (compactNav && isMainTab) return dp(32);
         return defaultTextPaint.measureText(textView.getText().toString());
     }
 
@@ -593,6 +637,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     @Override
     public float measureTextWidth(float textSizeDp) {
+        if (compactNav && isMainTab) return dp(32);
         if (scaledTextPaint == null) {
             scaledTextPaint = new TextPaint(defaultTextPaint);
         }
