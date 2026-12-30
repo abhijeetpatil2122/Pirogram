@@ -4392,9 +4392,20 @@ public class AlertsCreator {
         return createScheduleDatePickerDialog(context, null, dialogId, currentDate, currentRepeatPeriod, doNotShowReminder, datePickerDelegate, cancelRunnable, datePickerColors, resourcesProvider);
     }
 
-    public static BottomSheet.Builder createScheduleDatePickerDialog(Context context, String forcedTitle, long dialogId, long currentDate, int currentRepeatPeriod, boolean doNotShowReminder, final ScheduleDatePickerDelegate datePickerDelegate, final Runnable cancelRunnable, final ScheduleDatePickerColors datePickerColors, Theme.ResourcesProvider resourcesProvider) {
+    public static BottomSheet.Builder createScheduleDatePickerDialog(Context context, String forcedTitle, long dialogId, long currentDate, int currentRepeatPeriod, boolean doNotShowReminder, ScheduleDatePickerDelegate datePickerDelegate, final Runnable cancelRunnable, final ScheduleDatePickerColors datePickerColors, Theme.ResourcesProvider resourcesProvider) {
         if (context == null) {
             return null;
+        }
+        // Pirogram: Time Capsule (scheduled). Wrapping the delegate only
+        // records the capsule locally and shows a countdown card; the
+        // original delegate still sends a normal Telegram scheduled
+        // message. Nothing is sealed for the recipient.
+        if (datePickerDelegate != null) {
+            final ScheduleDatePickerDelegate originalDelegate = datePickerDelegate;
+            datePickerDelegate = (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                PirogramTimeCapsule.onScheduled(context, dialogId, scheduleDate);
+                originalDelegate.didSelectDate(notify, scheduleDate, scheduleRepeatPeriod);
+            };
         }
         final int[] repeat = new int[] { currentRepeatPeriod };
 
@@ -4480,7 +4491,8 @@ public class AlertsCreator {
         } else if (dialogId == selfUserId) {
             titleView.setText(LocaleController.getString(R.string.SetReminder));
         } else {
-            titleView.setText(LocaleController.getString(R.string.ScheduleMessage));
+            // Pirogram: honest label — this is a scheduled message.
+            titleView.setText("Time Capsule (scheduled)");
         }
         titleView.setTextColor(datePickerColors.textColor);
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
