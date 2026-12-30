@@ -7,11 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       build_type:
-        description: "debug = first proof build, release = signed public build"
+        description: "test = shrunk arm64 test build, debug = universal debug, release = signed public build"
         required: true
         default: "debug"
         type: choice
         options:
+          - test
           - debug
           - release
 
@@ -22,9 +23,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BUILD_TYPE: ${{ inputs.build_type || 'debug' }}
+      BUILD_TYPE: ${{ inputs.build_type || 'test' }}
     timeout-minutes: 350
     steps:
+      - name: Read trigger file
+        if: github.event_name == 'push'
+        run: |
+          bt=$(grep -E '^build_type=' .pirogram-build-trigger | cut -d= -f2 | tr -d ' \r' || true)
+          if [ -n "$bt" ]; then echo "BUILD_TYPE=$bt" >> "$GITHUB_ENV"; fi
+          echo "Build type: ${bt:-test}"
+
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true
@@ -42,6 +50,15 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: gradle
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
 
       - name: Install Android SDK packages
         run: |
@@ -86,15 +103,14 @@ jobs:
           grep -q "APP_ID = ${TELEGRAM_API_ID};" "$BV"
 
           if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
-            echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > TMessagesProj/google-services.json
-            cp TMessagesProj/google-services.json google-services.json || true
+            echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > TMessagesProj_App/google-services.json
           fi
 
-          if [ "${BUILD_TYPE}" = "release" ]; then
-            if [ -z "$KEYSTORE_BASE64" ]; then
-              echo "Missing KEYSTORE_BASE64 secret for release build"
-              exit 1
-            fi
+          if [ "${BUILD_TYPE}" = "release" ] && [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Missing KEYSTORE_BASE64 secret for release build"
+            exit 1
+          fi
+          if [ -n "$KEYSTORE_BASE64" ]; then
             mkdir -p TMessagesProj/config
             echo "$KEYSTORE_BASE64" | base64 -d > TMessagesProj/config/release.keystore
             sed -i "s|^RELEASE_KEY_PASSWORD=.*|RELEASE_KEY_PASSWORD=${KEY_PASSWORD}|" gradle.properties
@@ -106,10 +122,13 @@ jobs:
         run: |
           set -uo pipefail
           chmod +x gradlew
-          if [ "${BUILD_TYPE}" = "release" ]; then
-            ./gradlew :TMessagesProj_App:assembleAfatRelease --stacktrace 2>&1 | tee build.log
+          if [ "${BUILD_TYPE}" = "test" ]; then
+            # Shrunk release code, arm64 only: small download, fast compile
+            ./gradlew :TMessagesProj_App:assembleAfatRelease -PpirogramAbi=arm64-v8a --build-cache --stacktrace 2>&1 | tee build.log
+          elif [ "${BUILD_TYPE}" = "release" ]; then
+            ./gradlew :TMessagesProj_App:assembleAfatRelease --build-cache --stacktrace 2>&1 | tee build.log
           else
-            ./gradlew :TMessagesProj_App:assembleAfatDebug --stacktrace 2>&1 | tee build.log
+            ./gradlew :TMessagesProj_App:assembleAfatDebug -PpirogramAbi=arm64-v8a --build-cache --stacktrace 2>&1 | tee build.log
           fi
           status=${PIPESTATUS[0]}
           find . -path '*/build/outputs/apk/*' -name '*.apk' -print
