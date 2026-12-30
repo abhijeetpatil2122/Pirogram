@@ -142,13 +142,16 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 LocaleController.getString(R.string.Page6Title)
         };
         messages = new String[]{
-                LocaleController.getString(R.string.Page1Message),
+                "Your chats, your style.\nIt is **fast**, **free** and **secure**.",
                 LocaleController.getString(R.string.Page2Message),
                 LocaleController.getString(R.string.Page3Message),
                 LocaleController.getString(R.string.Page5Message),
                 LocaleController.getString(R.string.Page4Message),
                 LocaleController.getString(R.string.Page6Message)
         };
+        for (int i = 1; i < messages.length; i++) {
+            messages[i] = messages[i].replace("Telegram", "Pirogram");
+        }
         return true;
     }
 
